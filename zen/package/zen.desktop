@@ -1,0 +1,22 @@
+[Desktop Entry]
+Version=1.0
+Name=Zen Browser
+GenericName=Web Browser
+Comment=Browse the World Wide Web
+Exec=zen %u
+StartupNotify=true
+StartupWMClass=zen
+Terminal=false
+Icon=zen
+Type=Application
+Categories=Network;WebBrowser;
+MimeType=text/html;text/xml;application/xhtml+xml;application/xml;application/rss+xml;application/rdf+xml;image/gif;image/jpeg;image/png;image/webp;x-scheme-handler/http;x-scheme-handler/https;x-scheme-handler/ftp;
+Actions=new-window;new-private-window;
+
+[Desktop Action new-window]
+Name=New Window
+Exec=zen --new-window
+
+[Desktop Action new-private-window]
+Name=New Private Window
+Exec=zen --private-window

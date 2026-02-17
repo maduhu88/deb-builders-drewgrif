@@ -1,0 +1,6 @@
+helium-browser (0.6.3.1-1) unstable; urgency=medium
+
+  * Initial Debian package release
+  * Repackaged from official upstream tar.xz release
+
+ -- Helium Community <helium@imput.net>  Fri, 01 Nov 2024 19:58:00 -0400

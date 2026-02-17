@@ -1,0 +1,5 @@
+zen-browser (1.0.0-1) unstable; urgency=medium
+
+  * Initial Debian package
+
+ -- Zen Browser Community <zen@zen-browser.app>  Sat, 21 Dec 2024 00:00:00 +0000

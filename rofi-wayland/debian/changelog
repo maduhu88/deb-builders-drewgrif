@@ -1,0 +1,5 @@
+rofi-wayland (1.7.9.wayland1-1) unstable; urgency=medium
+
+  * Built from upstream source release 1.7.9+wayland1
+
+ -- justaguylinux <jag@justaguylinux.com>  Tue, 17 Feb 2026 02:05:16 -0500

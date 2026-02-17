@@ -1,0 +1,6 @@
+geany-latest (2.1-1) unstable; urgency=medium
+
+  * Built from upstream source release 2.1
+  * Includes geany-plugins 2.1
+
+ -- justaguylinux <jag@justaguylinux.com>  Thu, 29 Jan 2026 20:00:42 -0500

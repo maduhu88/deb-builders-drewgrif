@@ -1,0 +1,60 @@
+# deb-builders
+
+Scripts and Debian packaging for building `.deb` packages of software that doesn't ship official Debian packages. All packages are available via [ButterRepo](https://codeberg.org/justaguylinux/butterrepo).
+
+## Packages
+
+| Package | Type | Description |
+|---------|------|-------------|
+| [ghostty](ghostty/) | Source build (Docker) | GPU-accelerated terminal emulator |
+| [geany](geany/) | Source build (native) | Lightweight IDE with plugins (latest version) |
+| [rofi-wayland](rofi-wayland/) | Source build (native) | Wayland-native app launcher (lbonn fork) |
+| [helium](helium/) | Binary repackage | Privacy-focused Chromium browser |
+| [zen](zen/) | Binary repackage | Firefox-based privacy browser |
+
+## Quick Start
+
+Each package has its own build script:
+
+```bash
+./ghostty/scripts/build-deb.sh [version]
+./geany/scripts/build-deb.sh [version]
+./rofi-wayland/scripts/build-deb.sh [version]
+./helium/scripts/build-deb.sh [version]
+./zen/scripts/build-deb.sh [version]
+```
+
+All scripts auto-detect the latest upstream version if none is provided. See each package's README for prerequisites and details.
+
+## Common Prerequisites
+
+All builders require:
+
+```bash
+sudo apt install build-essential debhelper devscripts wget curl
+```
+
+Individual packages have additional dependencies listed in their README.
+
+## License
+
+Packaging scripts: GPL-2.0+ (see [LICENSE](LICENSE))
+
+Each upstream project retains its original license. See individual package `debian/copyright` files for details.
+
+## Support
+
+<a href="https://www.buymeacoffee.com/justaguylinux" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" alt="Buy me a coffee" /></a>
+
+## Connect
+
+- [YouTube](https://youtube.com/@justaguylinux)
+- [Codeberg](https://codeberg.org/justaguylinux)
+- [Discourse](https://lab.justaguylinux.com)
+- [Matrix](https://matrix.to/#/#justaguylinux:matrix.org)
+- [Wiki](https://justaguy.wiki)
+- [Mastodon](https://fosstodon.org/@justaguylinux)
+
+---
+
+Made with butter by JustAGuyLinux

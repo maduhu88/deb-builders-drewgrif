@@ -1,0 +1,25 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	# No build needed - using pre-compiled binaries from staging
+
+override_dh_auto_install:
+	mkdir -p debian/ghostty/usr
+	cp -r /tmp/ghostty-install/usr/* debian/ghostty/usr/
+	# Remove terminfo entries already provided by ncurses-term on Trixie+,
+	# but keep xterm-ghostty which ncurses-term does NOT include.
+	# Ghostty defaults to term=xterm-ghostty and 'clear' will fail without it.
+	# TODO: Remove this workaround if ncurses-term adds xterm-ghostty upstream.
+	if [ -d debian/ghostty/usr/share/terminfo ]; then \
+		find debian/ghostty/usr/share/terminfo -name "ghostty" -delete; \
+		find debian/ghostty/usr/share/terminfo -type d -empty -delete; \
+	fi
+
+override_dh_shlibdeps:
+	dh_shlibdeps --dpkg-shlibdeps-params=--ignore-missing-info
+
+override_dh_strip:
+	# Don't strip binaries - already optimized

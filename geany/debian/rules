@@ -1,0 +1,20 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	# No build needed - using pre-compiled binaries from staging
+
+override_dh_auto_install:
+	# Create directory structure
+	mkdir -p debian/geany-latest/usr
+
+	# Copy staged files
+	cp -r staging/usr/* debian/geany-latest/usr/
+
+override_dh_shlibdeps:
+	dh_shlibdeps --dpkg-shlibdeps-params=--ignore-missing-info
+
+override_dh_strip:
+	# Don't strip binaries - already optimized

@@ -1,0 +1,11 @@
+# AppArmor profile for Helium Browser
+# Allows Helium to create user namespaces on Ubuntu 24.04+
+# This profile is automatically installed by the helium-browser package
+
+abi <abi/4.0>,
+include <tunables/global>
+
+profile helium-browser /opt/helium/chrome{,-wrapper} flags=(unconfined) {
+  userns,
+  include if exists <local/helium-browser>
+}

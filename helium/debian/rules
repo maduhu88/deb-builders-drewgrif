@@ -1,0 +1,41 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	# No build needed - using pre-compiled binaries
+
+override_dh_auto_install:
+	# Create directory structure
+	mkdir -p debian/helium-browser/opt/helium
+	mkdir -p debian/helium-browser/usr/share/applications
+	mkdir -p debian/helium-browser/usr/share/icons/hicolor/256x256/apps
+	mkdir -p debian/helium-browser/usr/share/helium-browser
+	mkdir -p debian/helium-browser/usr/bin
+
+	# Copy helium files
+	cp -r helium-*-x86_64_linux/* debian/helium-browser/opt/helium/
+
+	# Install desktop file (from debian directory, not tarball)
+	cp debian/helium.desktop debian/helium-browser/usr/share/applications/
+	sed -i 's|Exec=chromium|Exec=/opt/helium/helium|g' debian/helium-browser/usr/share/applications/helium.desktop
+
+	# Install icon
+	cp debian/helium-browser/opt/helium/product_logo_256.png debian/helium-browser/usr/share/icons/hicolor/256x256/apps/helium.png
+
+	# Install AppArmor profile
+	cp debian/helium-browser.apparmor debian/helium-browser/usr/share/helium-browser/
+
+	# Create wrapper script in /usr/bin
+	echo '#!/bin/sh' > debian/helium-browser/usr/bin/helium
+	echo 'exec /opt/helium/helium "$$@"' >> debian/helium-browser/usr/bin/helium
+	chmod +x debian/helium-browser/usr/bin/helium
+
+override_dh_shlibdeps:
+	# Override libxcomposite1 version to match Ubuntu 24.04 (0.4.5 instead of 0.4.6)
+	dh_shlibdeps --dpkg-shlibdeps-params=--ignore-missing-info
+	sed -i 's/libxcomposite1 (>= 1:0.4.6)/libxcomposite1 (>= 1:0.4.5)/g' debian/helium-browser.substvars
+
+override_dh_strip:
+	# Don't strip binaries - already optimized by upstream

@@ -1,0 +1,34 @@
+Source: ghostty
+Section: x11
+Priority: optional
+Maintainer: justaguylinux <jag@justaguylinux.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://ghostty.org
+Vcs-Browser: https://github.com/ghostty-org/ghostty
+Vcs-Git: https://github.com/ghostty-org/ghostty.git
+
+Package: ghostty
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends},
+ libgtk-4-1 (>= 4.12),
+ libadwaita-1-0 (>= 1.4),
+ libglib2.0-0t64 (>= 2.72)
+Recommends: libgtk4-layer-shell0
+Suggests: fonts-noto, fonts-noto-color-emoji
+Description: Fast, feature-rich terminal emulator with GPU acceleration
+ Ghostty is a fast, feature-rich, and cross-platform terminal emulator
+ that uses platform-native UI and GPU acceleration. Created by Mitchell
+ Hashimoto (co-founder of HashiCorp).
+ .
+ Features:
+  - GPU-accelerated rendering
+  - Platform-native GTK4 UI on Linux
+  - Rich configuration system
+  - Splits and tabs
+  - Clickable links
+  - Sixel and Kitty image protocol support
+  - Custom themes (100+ built-in)
+  - Shell integration (bash, zsh, fish)
+ .
+ This package is built from the official source release.

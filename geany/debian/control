@@ -1,0 +1,50 @@
+Source: geany-latest
+Section: devel
+Priority: optional
+Maintainer: justaguylinux <jag@justaguylinux.com>
+Build-Depends: debhelper-compat (= 13),
+ build-essential,
+ libgtk-3-dev,
+ intltool,
+ python3-docutils,
+ libglib2.0-dev,
+ libenchant-2-dev,
+ libgit2-dev,
+ libmarkdown2-dev,
+ libwebkit2gtk-4.1-dev
+Standards-Version: 4.6.2
+Homepage: https://www.geany.org
+Vcs-Browser: https://github.com/geany/geany
+Vcs-Git: https://github.com/geany/geany.git
+
+Package: geany-latest
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends},
+ libgtk-3-0t64 (>= 3.24),
+ libglib2.0-0t64 (>= 2.32)
+Conflicts: geany, geany-plugins
+Replaces: geany, geany-plugins
+Provides: geany, geany-plugins
+Description: Fast and lightweight IDE with plugins (latest version)
+ Geany is a small and lightweight Integrated Development Environment.
+ It was developed to provide a small and fast IDE, which has only a
+ few dependencies from other packages.
+ .
+ This package includes Geany 2.1 and geany-plugins 2.1 built from source.
+ .
+ Features:
+  - Syntax highlighting
+  - Code folding
+  - Symbol name auto-completion
+  - Construct completion/snippets
+  - Auto-closing of XML and HTML tags
+  - Call tips
+  - Many supported filetypes including C, Java, PHP, HTML, Python, Perl, Pascal
+  - Symbol lists
+  - Code navigation
+  - Build system to compile and execute code
+  - Simple project management
+  - Plugin interface
+ .
+ Included plugins: addons, automark, git-changebar, markdown, spellcheck,
+ splitwindow, treebrowser, and more.

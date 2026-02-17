@@ -1,0 +1,31 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    configure)
+        # Install and load AppArmor profile on Ubuntu 24.04+
+        if [ -f /etc/os-release ]; then
+            . /etc/os-release
+            if [ "$ID" = "ubuntu" ] || echo "$ID_LIKE" | grep -q ubuntu 2>/dev/null; then
+                version_major=$(echo "$VERSION_ID" | cut -d. -f1 2>/dev/null)
+                if [ -n "$version_major" ] && [ "$version_major" -ge 23 ]; then
+                    if command -v apparmor_parser >/dev/null 2>&1; then
+                        # Install the AppArmor profile
+                        if [ -f /usr/share/helium-browser/helium-browser.apparmor ]; then
+                            cp /usr/share/helium-browser/helium-browser.apparmor /etc/apparmor.d/helium-browser
+                            # Load the profile
+                            apparmor_parser -r /etc/apparmor.d/helium-browser 2>/dev/null || true
+                            echo "AppArmor profile for Helium installed and loaded."
+                        fi
+                    else
+                        echo "Warning: apparmor_parser not found. Install apparmor-utils if you encounter sandbox errors."
+                    fi
+                fi
+            fi
+        fi
+        ;;
+esac
+
+#DEBHELPER#
+
+exit 0

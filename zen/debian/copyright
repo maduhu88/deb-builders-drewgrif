@@ -1,0 +1,20 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: zen-browser
+Upstream-Contact: Zen Browser Team
+Source: https://github.com/zen-browser/desktop
+
+Files: *
+Copyright: 2024 Zen Browser Contributors
+License: MPL-2.0
+
+Files: debian/*
+Copyright: 2024 Zen Browser Community
+License: MPL-2.0
+
+License: MPL-2.0
+ This Source Code Form is subject to the terms of the Mozilla Public
+ License, v. 2.0. If a copy of the MPL was not distributed with this
+ file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ .
+ On Debian systems, the complete text of the Mozilla Public License
+ Version 2.0 can be found in "/usr/share/common-licenses/MPL-2.0".
