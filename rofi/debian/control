@@ -1,14 +1,14 @@
-Source: rofi-wayland
+Source: rofi
 Section: x11
 Priority: optional
 Maintainer: justaguylinux <jag@justaguylinux.com>
 Build-Depends: debhelper-compat (= 13)
 Standards-Version: 4.6.2
-Homepage: https://github.com/lbonn/rofi
-Vcs-Browser: https://github.com/lbonn/rofi
-Vcs-Git: https://github.com/lbonn/rofi.git
+Homepage: https://github.com/davatorium/rofi
+Vcs-Browser: https://github.com/davatorium/rofi
+Vcs-Git: https://github.com/davatorium/rofi.git
 
-Package: rofi-wayland
+Package: rofi
 Architecture: amd64
 Depends: ${shlibs:Depends}, ${misc:Depends},
  libpango-1.0-0,
@@ -18,22 +18,19 @@ Depends: ${shlibs:Depends}, ${misc:Depends},
  libgdk-pixbuf-2.0-0,
  libstartup-notification0,
  libxkbcommon0,
+ libxkbcommon-x11-0,
  libwayland-client0,
  libxcb-ewmh2,
  libxcb-icccm4,
  libxcb-cursor0,
  libxcb-util1,
- libxcb-keysyms1,
  libxcb-randr0,
- libxcb-xinerama0,
  libxcb-xkb1
-Conflicts: rofi
-Replaces: rofi
-Provides: rofi
-Description: Window switcher, run dialog and dmenu replacement (Wayland fork)
- rofi-wayland is a fork of rofi with added Wayland support. It provides
- a window switcher, application launcher, and dmenu replacement that
- works natively on Wayland compositors.
+Conflicts: rofi-wayland
+Replaces: rofi-wayland
+Description: Window switcher, run dialog and dmenu replacement
+ rofi is a window switcher, application launcher, and dmenu replacement
+ with native Wayland and X11 support.
  .
  Features:
   - Native Wayland support via layer-shell protocol
@@ -44,4 +41,4 @@ Description: Window switcher, run dialog and dmenu replacement (Wayland fork)
   - Customizable themes and modi
   - Scriptable with custom modi
  .
- This package is built from the lbonn/rofi Wayland fork.
+ This package is built from upstream davatorium/rofi 2.0+.

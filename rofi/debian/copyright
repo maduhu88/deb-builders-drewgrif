@@ -1,11 +1,10 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: rofi-wayland
-Upstream-Contact: lbonn
-Source: https://github.com/lbonn/rofi
+Upstream-Name: rofi
+Upstream-Contact: Dave Davenport
+Source: https://github.com/davatorium/rofi
 
 Files: *
 Copyright: 2014-2026 Dave Davenport
-           2020-2026 lbonn
 License: MIT
 
 Files: debian/*

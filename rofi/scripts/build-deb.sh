@@ -6,21 +6,19 @@ _root_dir="$(cd "$_current_dir/.." && pwd)"
 
 # Configuration
 if [ -z "${1:-}" ]; then
-    echo "Fetching latest rofi-wayland version from GitHub..."
-    LATEST=$(curl -s https://api.github.com/repos/lbonn/rofi/releases/latest | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/' || echo "1.7.9+wayland1")
-    read -p "Enter rofi-wayland version [${LATEST}]: " ROFI_VERSION
+    echo "Fetching latest rofi version from GitHub..."
+    LATEST=$(curl -s https://api.github.com/repos/davatorium/rofi/releases/latest | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/' || echo "2.0.0")
+    read -p "Enter rofi version [${LATEST}]: " ROFI_VERSION
     ROFI_VERSION="${ROFI_VERSION:-$LATEST}"
 else
     ROFI_VERSION="$1"
 fi
 
-# dpkg doesn't allow '+' in version strings, replace with '.'
-DEB_VERSION=$(echo "$ROFI_VERSION" | tr '+' '.')
 BUILD_VERSION="1"
 
 echo "=========================================="
-echo "  rofi-wayland ${ROFI_VERSION} Package Builder"
-echo "  Deb version: ${DEB_VERSION}-${BUILD_VERSION}"
+echo "  rofi ${ROFI_VERSION} Package Builder"
+echo "  Deb version: ${ROFI_VERSION}-${BUILD_VERSION}"
 echo "=========================================="
 echo
 
@@ -92,10 +90,6 @@ check_dependencies() {
         missing+=("libxcb-randr0-dev")
     fi
 
-    if ! pkg-config --exists xcb-xinerama 2>/dev/null; then
-        missing+=("libxcb-xinerama0-dev")
-    fi
-
     if ! pkg-config --exists xcb-ewmh 2>/dev/null; then
         missing+=("libxcb-ewmh-dev")
     fi
@@ -112,10 +106,6 @@ check_dependencies() {
         missing+=("libxcb-util-dev")
     fi
 
-    if ! pkg-config --exists xcb-keysyms 2>/dev/null; then
-        missing+=("libxcb-keysyms1-dev")
-    fi
-
     if [ ${#missing[@]} -gt 0 ]; then
         echo "Error: Missing build dependencies. Please install:"
         echo "  sudo apt install ${missing[*]}"
@@ -128,21 +118,21 @@ check_dependencies
 
 # Clean up old builds
 echo "Cleaning up old builds..."
-find "$_root_dir" -maxdepth 1 -name "rofi-wayland_*.deb" -type f -delete 2>/dev/null || true
-find "$_root_dir" -maxdepth 1 -name "rofi-wayland_*.buildinfo" -type f -delete 2>/dev/null || true
-find "$_root_dir" -maxdepth 1 -name "rofi-wayland_*.changes" -type f -delete 2>/dev/null || true
+find "$_root_dir" -maxdepth 1 -name "rofi_*.deb" -type f -delete 2>/dev/null || true
+find "$_root_dir" -maxdepth 1 -name "rofi_*.buildinfo" -type f -delete 2>/dev/null || true
+find "$_root_dir" -maxdepth 1 -name "rofi_*.changes" -type f -delete 2>/dev/null || true
 rm -rf "$_root_dir/staging" 2>/dev/null || true
 
 # Download source tarball if not present
 TARBALL="rofi-${ROFI_VERSION}.tar.xz"
-TARBALL_URL="https://github.com/lbonn/rofi/releases/download/${ROFI_VERSION}/${TARBALL}"
+TARBALL_URL="https://github.com/davatorium/rofi/releases/download/${ROFI_VERSION}/${TARBALL}"
 
 if [ ! -f "$_root_dir/$TARBALL" ]; then
     echo "Downloading $TARBALL..."
     wget -P "$_root_dir" "$TARBALL_URL" || {
         # Try .tar.gz if .tar.xz not available
         TARBALL="rofi-${ROFI_VERSION}.tar.gz"
-        TARBALL_URL="https://github.com/lbonn/rofi/releases/download/${ROFI_VERSION}/${TARBALL}"
+        TARBALL_URL="https://github.com/davatorium/rofi/releases/download/${ROFI_VERSION}/${TARBALL}"
         echo "Trying .tar.gz instead..."
         wget -P "$_root_dir" "$TARBALL_URL"
     }
@@ -171,9 +161,9 @@ if [ -z "$SRC_DIR" ]; then
     exit 1
 fi
 
-# Build rofi-wayland
+# Build rofi
 echo ""
-echo "=== Building rofi-wayland ${ROFI_VERSION} ==="
+echo "=== Building rofi ${ROFI_VERSION} ==="
 cd "$SRC_DIR"
 
 meson setup --buildtype=release --prefix=/usr build
@@ -191,7 +181,7 @@ echo "=== Building Debian Package ==="
 cd "$_root_dir"
 
 cat > debian/changelog <<EOF
-rofi-wayland (${DEB_VERSION}-${BUILD_VERSION}) unstable; urgency=medium
+rofi (${ROFI_VERSION}-${BUILD_VERSION}) unstable; urgency=medium
 
   * Built from upstream source release ${ROFI_VERSION}
 
@@ -215,11 +205,11 @@ echo ""
 echo "=========================================="
 echo "  SUCCESS!"
 echo "=========================================="
-ls -lh "$_root_dir"/rofi-wayland_*.deb 2>/dev/null | tail -1
+ls -lh "$_root_dir"/rofi_*.deb 2>/dev/null | tail -1
 
 echo ""
 echo "To install:"
-echo "  sudo apt install $_root_dir/rofi-wayland_${DEB_VERSION}-${BUILD_VERSION}_amd64.deb"
+echo "  sudo apt install $_root_dir/rofi_${ROFI_VERSION}-${BUILD_VERSION}_amd64.deb"
 echo ""
 echo "To add to your butterrepo:"
-echo "  cp $_root_dir/rofi-wayland_${DEB_VERSION}-${BUILD_VERSION}_amd64.deb ~/Codeberg/butterrepo/pool/main/"
+echo "  cp $_root_dir/rofi_${ROFI_VERSION}-${BUILD_VERSION}_amd64.deb ~/Codeberg/butterrepo/pool/main/"

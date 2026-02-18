@@ -7,8 +7,8 @@ override_dh_auto_build:
 	# No build needed - using pre-compiled binaries from staging
 
 override_dh_auto_install:
-	mkdir -p debian/rofi-wayland/usr
-	cp -r staging/usr/* debian/rofi-wayland/usr/
+	mkdir -p debian/rofi/usr
+	cp -r staging/usr/* debian/rofi/usr/
 
 override_dh_shlibdeps:
 	dh_shlibdeps --dpkg-shlibdeps-params=--ignore-missing-info
