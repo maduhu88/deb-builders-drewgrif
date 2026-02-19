@@ -1,0 +1,16 @@
+# Build artifacts
+*.deb
+*.buildinfo
+*.changes
+*.tar.xz
+*.tar.gz
+staging/
+
+# Debhelper generated files
+debian/.debhelper/
+debian/debhelper-build-stamp
+debian/files
+debian/rofi.debhelper.log
+debian/rofi.substvars
+debian/rofi/
+debian/rofi-wayland/

@@ -4,10 +4,27 @@ set -euo pipefail
 _current_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
 _root_dir="$(cd "$_current_dir/.." && pwd)"
 
-# Configuration
+# Colors
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+BOLD='\033[1m'
+NC='\033[0m'
+
+info()  { echo -e "${BLUE}::${NC} $*"; }
+ok()    { echo -e "${GREEN}::${NC} $*"; }
+warn()  { echo -e "${YELLOW}:: WARNING:${NC} $*"; }
+err()   { echo -e "${RED}:: ERROR:${NC} $*" >&2; }
+
+# Detect architecture
+ARCH="$(dpkg --print-architecture)"
+
+# Version selection
 if [ -z "${1:-}" ]; then
-    echo "Fetching latest rofi version from GitHub..."
-    LATEST=$(curl -s https://api.github.com/repos/davatorium/rofi/releases/latest | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/' || echo "2.0.0")
+    info "Fetching latest rofi version from GitHub..."
+    LATEST=$(curl -s https://api.github.com/repos/davatorium/rofi/releases/latest \
+        | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/' || echo "2.0.0")
     read -p "Enter rofi version [${LATEST}]: " ROFI_VERSION
     ROFI_VERSION="${ROFI_VERSION:-$LATEST}"
 else
@@ -16,111 +33,66 @@ fi
 
 BUILD_VERSION="1"
 
-echo "=========================================="
+echo -e "\n${BOLD}=========================================="
 echo "  rofi ${ROFI_VERSION} Package Builder"
+echo "  Arch: ${ARCH}"
 echo "  Deb version: ${ROFI_VERSION}-${BUILD_VERSION}"
-echo "=========================================="
-echo
+echo -e "==========================================${NC}\n"
 
-# Check if required tools are installed
+# Dependency checking
 check_dependencies() {
     local missing=()
 
-    if ! command -v dpkg-buildpackage &> /dev/null; then
-        missing+=("build-essential debhelper devscripts")
-    fi
+    # Build tools (check by command)
+    local -A commands=(
+        [dpkg-buildpackage]="build-essential debhelper devscripts"
+        [meson]="meson"
+        [ninja]="ninja-build"
+        [bison]="bison"
+        [flex]="flex"
+    )
 
-    if ! command -v meson &> /dev/null; then
-        missing+=("meson")
-    fi
+    for cmd in "${!commands[@]}"; do
+        command -v "$cmd" &>/dev/null || missing+=("${commands[$cmd]}")
+    done
 
-    if ! command -v ninja &> /dev/null; then
-        missing+=("ninja-build")
-    fi
+    # Libraries (check by pkg-config name)
+    local -A libs=(
+        [pangocairo]="libpango1.0-dev"
+        [cairo]="libcairo2-dev"
+        [glib-2.0]="libglib2.0-dev"
+        [gdk-pixbuf-2.0]="libgdk-pixbuf-2.0-dev"
+        [libstartup-notification-1.0]="libstartup-notification0-dev"
+        [xkbcommon]="libxkbcommon-dev"
+        [xkbcommon-x11]="libxkbcommon-x11-dev"
+        [wayland-client]="libwayland-dev"
+        [wayland-protocols]="wayland-protocols"
+        [xcb-xkb]="libxcb-xkb-dev"
+        [xcb-randr]="libxcb-randr0-dev"
+        [xcb-ewmh]="libxcb-ewmh-dev"
+        [xcb-icccm]="libxcb-icccm4-dev"
+        [xcb-cursor]="libxcb-cursor-dev"
+        [xcb-util]="libxcb-util-dev"
+    )
 
-    if ! command -v bison &> /dev/null; then
-        missing+=("bison")
-    fi
-
-    if ! command -v flex &> /dev/null; then
-        missing+=("flex")
-    fi
-
-    if ! pkg-config --exists pangocairo 2>/dev/null; then
-        missing+=("libpango1.0-dev")
-    fi
-
-    if ! pkg-config --exists cairo 2>/dev/null; then
-        missing+=("libcairo2-dev")
-    fi
-
-    if ! pkg-config --exists glib-2.0 2>/dev/null; then
-        missing+=("libglib2.0-dev")
-    fi
-
-    if ! pkg-config --exists gdk-pixbuf-2.0 2>/dev/null; then
-        missing+=("libgdk-pixbuf-2.0-dev")
-    fi
-
-    if ! pkg-config --exists libstartup-notification-1.0 2>/dev/null; then
-        missing+=("libstartup-notification0-dev")
-    fi
-
-    if ! pkg-config --exists xkbcommon 2>/dev/null; then
-        missing+=("libxkbcommon-dev")
-    fi
-
-    if ! pkg-config --exists xkbcommon-x11 2>/dev/null; then
-        missing+=("libxkbcommon-x11-dev")
-    fi
-
-    if ! pkg-config --exists wayland-client 2>/dev/null; then
-        missing+=("libwayland-dev")
-    fi
-
-    if ! pkg-config --exists wayland-protocols 2>/dev/null; then
-        missing+=("wayland-protocols")
-    fi
-
-    if ! pkg-config --exists xcb-xkb 2>/dev/null; then
-        missing+=("libxcb-xkb-dev")
-    fi
-
-    if ! pkg-config --exists xcb-randr 2>/dev/null; then
-        missing+=("libxcb-randr0-dev")
-    fi
-
-    if ! pkg-config --exists xcb-ewmh 2>/dev/null; then
-        missing+=("libxcb-ewmh-dev")
-    fi
-
-    if ! pkg-config --exists xcb-icccm 2>/dev/null; then
-        missing+=("libxcb-icccm4-dev")
-    fi
-
-    if ! pkg-config --exists xcb-cursor 2>/dev/null; then
-        missing+=("libxcb-cursor-dev")
-    fi
-
-    if ! pkg-config --exists xcb-util 2>/dev/null; then
-        missing+=("libxcb-util-dev")
-    fi
+    for lib in "${!libs[@]}"; do
+        pkg-config --exists "$lib" 2>/dev/null || missing+=("${libs[$lib]}")
+    done
 
     if [ ${#missing[@]} -gt 0 ]; then
-        echo "Error: Missing build dependencies. Please install:"
+        err "Missing build dependencies:"
         echo "  sudo apt install ${missing[*]}"
         exit 1
     fi
 }
 
-echo "Checking dependencies..."
+info "Checking dependencies..."
 check_dependencies
+ok "All dependencies found"
 
 # Clean up old builds
-echo "Cleaning up old builds..."
-find "$_root_dir" -maxdepth 1 -name "rofi_*.deb" -type f -delete 2>/dev/null || true
-find "$_root_dir" -maxdepth 1 -name "rofi_*.buildinfo" -type f -delete 2>/dev/null || true
-find "$_root_dir" -maxdepth 1 -name "rofi_*.changes" -type f -delete 2>/dev/null || true
+info "Cleaning old build artifacts..."
+find "$_root_dir" -maxdepth 1 \( -name "rofi_*.deb" -o -name "rofi_*.buildinfo" -o -name "rofi_*.changes" \) -type f -delete 2>/dev/null || true
 rm -rf "$_root_dir/staging" 2>/dev/null || true
 
 # Download source tarball if not present
@@ -128,56 +100,52 @@ TARBALL="rofi-${ROFI_VERSION}.tar.xz"
 TARBALL_URL="https://github.com/davatorium/rofi/releases/download/${ROFI_VERSION}/${TARBALL}"
 
 if [ ! -f "$_root_dir/$TARBALL" ]; then
-    echo "Downloading $TARBALL..."
-    wget -P "$_root_dir" "$TARBALL_URL" || {
-        # Try .tar.gz if .tar.xz not available
+    info "Downloading $TARBALL..."
+    wget -q --show-progress -P "$_root_dir" "$TARBALL_URL" || {
         TARBALL="rofi-${ROFI_VERSION}.tar.gz"
         TARBALL_URL="https://github.com/davatorium/rofi/releases/download/${ROFI_VERSION}/${TARBALL}"
-        echo "Trying .tar.gz instead..."
-        wget -P "$_root_dir" "$TARBALL_URL"
+        warn "tar.xz not found, trying tar.gz..."
+        wget -q --show-progress -P "$_root_dir" "$TARBALL_URL"
     }
 else
-    echo "Using existing $TARBALL"
+    ok "Using existing $TARBALL"
 fi
 
 # Create temporary build directory
 BUILD_DIR=$(mktemp -d)
 trap "rm -rf $BUILD_DIR" EXIT
 
-echo "Using build directory: $BUILD_DIR"
-
 # Extract source
-echo "Extracting source..."
+info "Extracting source..."
 if [[ "$TARBALL" == *.tar.xz ]]; then
     tar -xJf "$_root_dir/$TARBALL" -C "$BUILD_DIR"
 elif [[ "$TARBALL" == *.tar.gz ]]; then
     tar -xzf "$_root_dir/$TARBALL" -C "$BUILD_DIR"
 fi
 
-# Find the extracted directory
 SRC_DIR=$(find "$BUILD_DIR" -maxdepth 1 -type d -name "rofi-*" | head -1)
 if [ -z "$SRC_DIR" ]; then
-    echo "Error: Could not find extracted source directory"
+    err "Could not find extracted source directory"
     exit 1
 fi
 
 # Build rofi
 echo ""
-echo "=== Building rofi ${ROFI_VERSION} ==="
+info "Building rofi ${ROFI_VERSION}..."
 cd "$SRC_DIR"
 
 meson setup --buildtype=release --prefix=/usr build
 ninja -C build
 
 # Install to staging
-echo "Installing to staging..."
+info "Installing to staging..."
 STAGING_DIR="$_root_dir/staging"
 mkdir -p "$STAGING_DIR"
 DESTDIR="$STAGING_DIR" ninja -C build install
 
 # Update debian changelog
 echo ""
-echo "=== Building Debian Package ==="
+info "Building Debian package..."
 cd "$_root_dir"
 
 cat > debian/changelog <<EOF
@@ -189,11 +157,9 @@ rofi (${ROFI_VERSION}-${BUILD_VERSION}) unstable; urgency=medium
 EOF
 
 # Build the package
-echo "Running dpkg-buildpackage..."
 dpkg-buildpackage -us -uc -b
 
 # Move the built package to root directory
-echo "Moving package to $_root_dir..."
 mv ../*.deb "$_root_dir/" 2>/dev/null || true
 mv ../*.buildinfo "$_root_dir/" 2>/dev/null || true
 mv ../*.changes "$_root_dir/" 2>/dev/null || true
@@ -201,15 +167,17 @@ mv ../*.changes "$_root_dir/" 2>/dev/null || true
 # Clean up staging
 rm -rf "$_root_dir/staging"
 
+DEB_FILE="rofi_${ROFI_VERSION}-${BUILD_VERSION}_${ARCH}.deb"
+
 echo ""
-echo "=========================================="
+echo -e "${GREEN}${BOLD}=========================================="
 echo "  SUCCESS!"
-echo "=========================================="
-ls -lh "$_root_dir"/rofi_*.deb 2>/dev/null | tail -1
+echo -e "==========================================${NC}"
+ls -lh "$_root_dir/$DEB_FILE" 2>/dev/null || ls -lh "$_root_dir"/rofi_*.deb 2>/dev/null | tail -1
 
 echo ""
 echo "To install:"
-echo "  sudo apt install $_root_dir/rofi_${ROFI_VERSION}-${BUILD_VERSION}_amd64.deb"
+echo "  sudo apt install ./$DEB_FILE"
 echo ""
 echo "To add to your butterrepo:"
-echo "  cp $_root_dir/rofi_${ROFI_VERSION}-${BUILD_VERSION}_amd64.deb ~/Codeberg/butterrepo/pool/main/"
+echo "  cp $_root_dir/$DEB_FILE ~/Codeberg/butterrepo/pool/main/"

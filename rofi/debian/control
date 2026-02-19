@@ -9,7 +9,7 @@ Vcs-Browser: https://github.com/davatorium/rofi
 Vcs-Git: https://github.com/davatorium/rofi.git
 
 Package: rofi
-Architecture: amd64
+Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends},
  libpango-1.0-0,
  libpangocairo-1.0-0,
