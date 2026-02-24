@@ -1,6 +1,6 @@
-# picom
+# picom (yshui fork)
 
-Build [yshui/picom](https://github.com/yshui/picom) as a Debian package from source.
+Build [yshui/picom](https://github.com/yshui/picom) as a Debian package from source. This packages the **yshui upstream** — the original/canonical picom, not a third-party fork.
 
 ## Why?
 
