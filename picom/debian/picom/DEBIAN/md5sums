@@ -1,0 +1,11 @@
+04f03d052849440fe5afb277a84eea61  usr/bin/picom
+6fb7f33837648638c814fc73e456f9a8  usr/bin/picom-trans
+e67f6dbad798292119dd9bc7817b02d8  usr/include/picom/api.h
+1ffb4ed59bb8f39686f790f96dc49f29  usr/include/picom/backend.h
+b4a5731ca4fd047474270670c02036f3  usr/lib/x86_64-linux-gnu/pkgconfig/picom-api.pc
+15387309a694ca63c81bdce68f7d756e  usr/share/applications/compton.desktop
+f57562b1ff9c13df5528f3631b93f5e5  usr/share/applications/picom.desktop
+2a20760f11cd9ca69f0e6e8005a846e2  usr/share/doc/picom/changelog.Debian.gz
+cdf4ec681d5b30be1e62ef6aa703d841  usr/share/doc/picom/copyright
+5ff6a73381a55b154a7116db92737e68  usr/share/icons/hicolor/48x48/apps/compton.png
+8243e2a0855bf784f0d41d4fa35af583  usr/share/icons/hicolor/scalable/apps/compton.svg

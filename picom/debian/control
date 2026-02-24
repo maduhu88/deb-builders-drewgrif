@@ -1,0 +1,39 @@
+Source: picom
+Section: x11
+Priority: optional
+Maintainer: justaguylinux <jag@justaguylinux.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://github.com/yshui/picom
+Vcs-Browser: https://github.com/yshui/picom
+Vcs-Git: https://github.com/yshui/picom.git
+
+Package: picom
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends},
+ libconfig9,
+ libdbus-1-3,
+ libev4,
+ libepoxy0,
+ libpixman-1-0,
+ libxcb1,
+ libxcb-composite0,
+ libxcb-damage0,
+ libxcb-render0,
+ libxcb-render-util0,
+ libxcb-xfixes0,
+ libxext6
+Description: Lightweight compositor for X11 with animation support
+ picom is a standalone compositor for Xorg, suitable for use with window
+ managers that do not provide compositing. It is a fork of compton, which
+ was in turn forked from xcompmgr-dana.
+ .
+ Features:
+  - Shadows, transparency, blur, and rounded corners
+  - Window animations
+  - Fading windows
+  - Window type-based rules
+  - GLX and XRender backends
+  - VSync support
+ .
+ This package is built from upstream yshui/picom source.
