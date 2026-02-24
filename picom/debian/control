@@ -11,9 +11,9 @@ Vcs-Git: https://github.com/yshui/picom.git
 Package: picom
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends},
- libconfig9,
+ libconfig11,
  libdbus-1-3,
- libev4,
+ libev4t64,
  libepoxy0,
  libpixman-1-0,
  libxcb1,
