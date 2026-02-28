@@ -1,0 +1,31 @@
+Source: ly
+Section: x11
+Priority: optional
+Maintainer: justaguylinux <jag@justaguylinux.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://github.com/fairyglade/ly
+Vcs-Browser: https://github.com/fairyglade/ly
+Vcs-Git: https://github.com/fairyglade/ly.git
+
+Package: ly
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends},
+ libpam-runtime,
+ libpam-modules,
+ libxcb1
+Recommends: xorg, xauth, brightnessctl
+Description: Lightweight TUI display manager for X11 and Wayland
+ ly is a lightweight TUI (text-based) display manager for Linux. It provides
+ a minimal ncurses-based login screen supporting both X11 and Wayland sessions.
+ .
+ Features:
+  - Minimal terminal UI with animations
+  - X11 and Wayland session support
+  - PAM authentication
+  - Systemd service integration
+  - Auto-login support
+  - Multi-language interface
+  - Highly configurable via /etc/ly/config.ini
+ .
+ This package is built from the official upstream source.

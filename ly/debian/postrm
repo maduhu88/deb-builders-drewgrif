@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    remove|purge)
+        if command -v systemctl >/dev/null 2>&1; then
+            systemctl disable ly@tty2.service 2>/dev/null || true
+            systemctl stop "ly@*.service" 2>/dev/null || true
+            # Restore getty on tty2 so the user has a login prompt
+            systemctl enable getty@tty2.service 2>/dev/null || true
+        fi
+        ;;
+esac
+
+#DEBHELPER#
+
+exit 0

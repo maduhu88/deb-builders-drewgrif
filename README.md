@@ -10,6 +10,7 @@ Scripts and Debian packaging for building `.deb` packages of software that doesn
 | [geany](geany/) | Source build (native) | Lightweight IDE with plugins (latest version) |
 | [rofi](rofi/) | Source build (native) | Window switcher and app launcher with Wayland support |
 | [picom](picom/) | Source build (native) | Lightweight compositor for X11 |
+| [ly](ly/) | Source build (Docker) | Lightweight TUI display manager |
 | [helium](helium/) | Binary repackage | Privacy-focused Chromium browser |
 | [zen](zen/) | Binary repackage | Firefox-based privacy browser |
 
@@ -22,6 +23,7 @@ Each package has its own build script:
 ./geany/scripts/build-deb.sh [version]
 ./rofi/scripts/build-deb.sh [version]
 ./picom/scripts/build-deb.sh [version]
+./ly/scripts/build-deb.sh [version]
 ./helium/scripts/build-deb.sh [version]
 ./zen/scripts/build-deb.sh [version]
 ```

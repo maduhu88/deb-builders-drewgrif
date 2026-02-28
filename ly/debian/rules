@@ -1,0 +1,22 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	# No build needed - using pre-compiled binaries from staging
+
+override_dh_auto_install:
+	mkdir -p debian/ly/usr
+	cp -r /tmp/ly-install/usr/* debian/ly/usr/
+	mkdir -p debian/ly/etc
+	cp -r /tmp/ly-install/etc/* debian/ly/etc/
+
+override_dh_shlibdeps:
+	dh_shlibdeps --dpkg-shlibdeps-params=--ignore-missing-info
+
+override_dh_installsystemd:
+	# ly uses a template unit (ly@.service); handled manually in postinst/postrm
+
+override_dh_strip:
+	# Don't strip binaries - already optimized
