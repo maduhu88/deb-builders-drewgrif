@@ -1,7 +1,3 @@
 #!/bin/sh
 set -e
-
-. /usr/share/debconf/confmodule
-
-db_input high ly/default-display-manager || true
-db_go || true
+exit 0

@@ -1,41 +1,29 @@
 #!/bin/sh
 set -e
 
-. /usr/share/debconf/confmodule
-
 case "$1" in
     configure)
-        db_get ly/default-display-manager
-        if [ "$RET" = "true" ]; then
-            # Disable any currently enabled display managers (safe no-op if none installed)
-            for dm in gdm3 sddm lightdm xdm wdm; do
-                if systemctl is-enabled "${dm}.service" 2>/dev/null | grep -q "enabled"; then
-                    echo "Disabling ${dm}..."
-                    systemctl disable "${dm}.service" || true
-                fi
-            done
-
-            if command -v systemctl >/dev/null 2>&1; then
-                # Free tty2 from getty so ly can own it exclusively
-                systemctl disable getty@tty2.service 2>/dev/null || true
-                # Enable ly on tty2 (matches default tty in /etc/ly/config.ini)
-                systemctl enable ly@tty2.service || true
+        # Disable any currently enabled display managers (safe no-op if none installed)
+        for dm in gdm3 sddm lightdm xdm wdm; do
+            if systemctl is-enabled "${dm}.service" 2>/dev/null | grep -q "enabled"; then
+                echo "Disabling ${dm}..."
+                systemctl disable "${dm}.service" || true
             fi
+        done
 
-            echo ""
-            echo "ly enabled on tty2. Reboot to start it:"
-            echo "  sudo reboot"
-            echo ""
-        else
-            echo ""
-            echo "ly installed but not set as default display manager."
-            echo "To enable manually: sudo systemctl enable ly@tty2.service"
-            echo ""
+        if command -v systemctl >/dev/null 2>&1; then
+            # Free tty2 from getty so ly can own it exclusively
+            systemctl disable getty@tty2.service 2>/dev/null || true
+            # Enable ly on tty2 (matches default tty in /etc/ly/config.ini)
+            systemctl enable ly@tty2.service || true
         fi
+
+        echo ""
+        echo "ly enabled on tty2. Reboot to start it:"
+        echo "  sudo reboot"
+        echo ""
         ;;
 esac
-
-db_stop
 
 #DEBHELPER#
 
