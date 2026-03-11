@@ -9,6 +9,11 @@ override_dh_auto_build:
 override_dh_auto_install:
 	mkdir -p debian/ghostty/usr
 	cp -r /tmp/ghostty-install/usr/* debian/ghostty/usr/
+	# Bundle newer harfbuzz libs (Ghostty 1.3+ needs >= 11.0.0, trixie has 10.2.0)
+	if [ -d /tmp/harfbuzz-install/usr/lib ]; then \
+		mkdir -p debian/ghostty/usr/lib/ghostty; \
+		cp -P /tmp/harfbuzz-install/usr/lib/x86_64-linux-gnu/libharfbuzz*.so* debian/ghostty/usr/lib/ghostty/; \
+	fi
 	# Remove terminfo entries already provided by ncurses-term on Trixie+,
 	# but keep xterm-ghostty which ncurses-term does NOT include.
 	# Ghostty defaults to term=xterm-ghostty and 'clear' will fail without it.

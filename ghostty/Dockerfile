@@ -22,9 +22,34 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libonig-dev \
     libbz2-dev \
     pandoc \
+    patchelf \
+    meson \
+    ninja-build \
+    pkg-config \
+    libglib2.0-dev \
+    libfreetype-dev \
+    libgraphite2-dev \
+    libicu-dev \
+    gobject-introspection \
+    libgirepository1.0-dev \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /build
+
+# Build harfbuzz from source (Ghostty 1.3+ needs >= 11.0.0, trixie has 10.2.0)
+ARG HARFBUZZ_VERSION=11.0.0
+RUN wget -q "https://github.com/harfbuzz/harfbuzz/releases/download/${HARFBUZZ_VERSION}/harfbuzz-${HARFBUZZ_VERSION}.tar.xz" \
+    && tar -xf "harfbuzz-${HARFBUZZ_VERSION}.tar.xz" \
+    && cd "harfbuzz-${HARFBUZZ_VERSION}" \
+    && meson setup builddir --prefix=/usr --buildtype=release \
+        -Dglib=enabled -Dfreetype=enabled -Dgraphite2=enabled \
+        -Dicu=enabled -Dgobject=enabled \
+        -Dtests=disabled -Ddocs=disabled \
+    && ninja -C builddir \
+    && DESTDIR=/tmp/harfbuzz-install ninja -C builddir install \
+    && ninja -C builddir install \
+    && ldconfig \
+    && cd /build && rm -rf "harfbuzz-${HARFBUZZ_VERSION}" "harfbuzz-${HARFBUZZ_VERSION}.tar.xz"
 
 # Download and extract Zig
 RUN wget -q "https://ziglang.org/download/${ZIG_VERSION}/zig-x86_64-linux-${ZIG_VERSION}.tar.xz" \
@@ -77,6 +102,9 @@ RUN DESTDIR=/tmp/ghostty-install \
         --system /tmp/offline-cache/p \
         -Doptimize=ReleaseFast \
         -Dcpu=baseline
+
+# Set RPATH so ghostty finds bundled harfbuzz at runtime
+RUN patchelf --set-rpath '/usr/lib/ghostty:$ORIGIN/../lib/ghostty' /tmp/ghostty-install/usr/bin/ghostty
 
 # Copy debian packaging files
 COPY debian/ /build/debian/

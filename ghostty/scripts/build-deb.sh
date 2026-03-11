@@ -5,7 +5,7 @@ _current_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
 _root_dir="$(cd "$_current_dir/.." && pwd)"
 
 # Configuration
-ZIG_VERSION="0.14.1"
+ZIG_VERSION="0.15.2"
 DEBIAN_DIST="${2:-trixie}"
 BUILD_VERSION="1"
 
@@ -42,6 +42,7 @@ find "$_root_dir" -maxdepth 1 -name "ghostty_*.changes" -type f -delete 2>/dev/n
 # Build in Docker
 echo "Building Docker image (this will take a while on first run)..."
 docker build "$_root_dir" \
+    --no-cache \
     -t "ghostty-builder-${DEBIAN_DIST}" \
     --build-arg GHOSTTY_VERSION="$GHOSTTY_VERSION" \
     --build-arg ZIG_VERSION="$ZIG_VERSION" \
