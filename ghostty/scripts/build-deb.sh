@@ -58,6 +58,11 @@ docker cp "$CONTAINER_ID:/ghostty.buildinfo" "$_root_dir/ghostty_${GHOSTTY_VERSI
 docker cp "$CONTAINER_ID:/ghostty.changes" "$_root_dir/ghostty_${GHOSTTY_VERSION}-${BUILD_VERSION}_amd64.changes" 2>/dev/null || true
 docker rm "$CONTAINER_ID" >/dev/null
 
+# Update local changelog to match what was built
+printf 'ghostty (%s-%s) unstable; urgency=medium\n\n  * Built from upstream source release %s\n\n -- justaguylinux <jag@justaguylinux.com>  %s\n' \
+    "${GHOSTTY_VERSION}" "${BUILD_VERSION}" "${GHOSTTY_VERSION}" "$(date -R)" \
+    > "$_root_dir/debian/changelog"
+
 echo ""
 echo "=========================================="
 echo "  SUCCESS!"

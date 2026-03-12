@@ -29,7 +29,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libglib2.0-dev \
     libfreetype-dev \
     libgraphite2-dev \
-    libicu-dev \
     gobject-introspection \
     libgirepository1.0-dev \
     && rm -rf /var/lib/apt/lists/*
@@ -43,7 +42,7 @@ RUN wget -q "https://github.com/harfbuzz/harfbuzz/releases/download/${HARFBUZZ_V
     && cd "harfbuzz-${HARFBUZZ_VERSION}" \
     && meson setup builddir --prefix=/usr --buildtype=release \
         -Dglib=enabled -Dfreetype=enabled -Dgraphite2=enabled \
-        -Dicu=enabled -Dgobject=enabled \
+        -Dicu=disabled -Dgobject=enabled \
         -Dtests=disabled -Ddocs=disabled \
     && ninja -C builddir \
     && DESTDIR=/tmp/harfbuzz-install ninja -C builddir install \
