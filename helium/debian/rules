@@ -12,6 +12,7 @@ override_dh_auto_install:
 	mkdir -p debian/helium-browser/usr/share/applications
 	mkdir -p debian/helium-browser/usr/share/icons/hicolor/256x256/apps
 	mkdir -p debian/helium-browser/usr/share/helium-browser
+	mkdir -p debian/helium-browser/usr/share/metainfo
 	mkdir -p debian/helium-browser/usr/bin
 
 	# Copy helium files
@@ -26,6 +27,9 @@ override_dh_auto_install:
 
 	# Install AppArmor profile
 	cp debian/helium-browser.apparmor debian/helium-browser/usr/share/helium-browser/
+
+	# Install AppStream metainfo
+	cp debian/net.imput.helium.metainfo.xml debian/helium-browser/usr/share/metainfo/
 
 	# Create wrapper script in /usr/bin
 	echo '#!/bin/sh' > debian/helium-browser/usr/bin/helium

@@ -61,6 +61,9 @@ cp -r "$_root_dir/debian" "$BUILD_DIR/"
 # Copy helium.desktop file into debian directory
 cp "$_root_dir/package/helium.desktop" "$BUILD_DIR/debian/"
 
+# Update metainfo with correct version and date
+sed -i "s|<release version=\"[^\"]*\" date=\"[^\"]*\" />|<release version=\"${RELEASE_VERSION}\" date=\"$(date +%Y-%m-%d)\" />|" "$BUILD_DIR/debian/net.imput.helium.metainfo.xml"
+
 # Update changelog with correct version
 cd "$BUILD_DIR"
 cat > debian/changelog <<EOF
