@@ -52,12 +52,13 @@ Each upstream project retains its original license. See individual package `debi
 
 ## Connect
 
-- [YouTube](https://youtube.com/@justaguylinux)
-- [Codeberg](https://codeberg.org/justaguylinux)
-- [Discourse](https://lab.justaguylinux.com)
-- [Fluxer](https://fluxer.gg/JfcV95PK)
-- [Wiki](https://justaguy.wiki)
-- [Mastodon](https://fosstodon.org/@justaguylinux)
+- [YouTube](https://youtube.com/@justaguylinux) — tutorials and guides
+- [Codeberg](https://codeberg.org/justaguylinux) — source code and projects
+- [The Butter Lab](https://lab.justaguylinux.com) — Discourse forum
+- [The Churn](https://justaguylinux.chat) — community chat (Fluxer)
+- [Wiki](https://justaguy.wiki) — documentation and guides
+- [Mastodon](https://fosstodon.org/@justaguylinux) — @justaguylinux@fosstodon.org
+- [Butterbian](https://butterbian.org) — a Debian-based distro
 
 ---
 
