@@ -13,6 +13,7 @@ Scripts and Debian packaging for building `.deb` packages of software that doesn
 | [ly](ly/) | Source build (Docker) | Lightweight TUI display manager |
 | [helium](helium/) | Binary repackage | Privacy-focused Chromium browser |
 | [zen](zen/) | Binary repackage | Firefox-based privacy browser |
+| [fzf](fzf/) | Binary repackage | General-purpose command-line fuzzy finder |
 
 ## Quick Start
 
@@ -26,6 +27,7 @@ Each package has its own build script:
 ./ly/scripts/build-deb.sh [version]
 ./helium/scripts/build-deb.sh [version]
 ./zen/scripts/build-deb.sh [version]
+./fzf/scripts/build-deb.sh [version]
 ```
 
 All scripts auto-detect the latest upstream version if none is provided. See each package's README for prerequisites and details.
