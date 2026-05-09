@@ -11,6 +11,7 @@ override_dh_auto_install:
 	mkdir -p debian/zen-browser/opt/zen
 	mkdir -p debian/zen-browser/usr/share/applications
 	mkdir -p debian/zen-browser/usr/share/icons/hicolor/128x128/apps
+	mkdir -p debian/zen-browser/usr/share/zen-browser
 	mkdir -p debian/zen-browser/usr/bin
 
 	# Copy zen files
@@ -21,6 +22,9 @@ override_dh_auto_install:
 
 	# Install icon
 	cp debian/zen-browser/opt/zen/browser/chrome/icons/default/default128.png debian/zen-browser/usr/share/icons/hicolor/128x128/apps/zen.png
+
+	# Install AppArmor profile (loaded by postinst on systems with apparmor_parser)
+	cp debian/zen-browser.apparmor debian/zen-browser/usr/share/zen-browser/
 
 	# Create wrapper script in /usr/bin
 	echo '#!/bin/sh' > debian/zen-browser/usr/bin/zen

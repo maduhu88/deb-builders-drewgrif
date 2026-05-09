@@ -12,7 +12,7 @@ Scripts and Debian packaging for building `.deb` packages of software that doesn
 | [picom](picom/) | Source build (native) | Lightweight compositor for X11 |
 | [ly](ly/) | Source build (Docker) | Lightweight TUI display manager |
 | [helium](helium/) | Binary repackage | Privacy-focused Chromium browser |
-| [zen](zen/) | Binary repackage | Firefox-based privacy browser |
+| [zen](zen/) | Binary repackage (Docker) | Firefox-based privacy browser |
 | [fzf](fzf/) | Binary repackage | General-purpose command-line fuzzy finder |
 
 ## Quick Start
@@ -34,10 +34,18 @@ All scripts auto-detect the latest upstream version if none is provided. See eac
 
 ## Common Prerequisites
 
-All builders require:
+Native source builds (`geany`, `rofi`, `picom`) and binary repackages built on the host need:
 
 ```bash
 sudo apt install build-essential debhelper devscripts wget curl
+```
+
+Docker-based builders (`ghostty`, `ly`, `zen`) need only Docker on the host:
+
+```bash
+sudo apt install docker.io
+sudo usermod -aG docker $USER
+# Log out and back in for group changes to take effect
 ```
 
 Individual packages have additional dependencies listed in their README.

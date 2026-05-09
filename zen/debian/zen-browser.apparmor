@@ -1,0 +1,11 @@
+# AppArmor profile for Zen Browser
+# Allows Zen to create user namespaces on Ubuntu 24.04+
+# This profile is automatically installed by the zen-browser package
+
+abi <abi/4.0>,
+include <tunables/global>
+
+profile zen-browser /opt/zen/zen flags=(default_allow) {
+  userns,
+  include if exists <local/zen-browser>
+}
