@@ -27,6 +27,17 @@ staging/
 **/debian/helium-browser/
 **/debian/zen-browser/
 **/debian/ly/
+**/debian/cosmic-term/
+**/debian/cosmic-desktop/
+**/debian/cosmic-session/
+**/debian/cosmic-greeter/
+**/debian/cosmic-icons/
+**/debian/cosmic-wallpapers/
+**/debian/cosmic-files/
+**/debian/cosmic-edit/
+**/debian/cosmic-store/
+**/debian/cosmic-player/
+**/debian/cosmic-screenshot/
 
 # Zig toolchain (ghostty)
 zig-x86_64-linux-*.tar.xz

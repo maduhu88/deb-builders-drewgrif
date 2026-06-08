@@ -1,0 +1,118 @@
+Source: cosmic-desktop
+Section: x11
+Priority: optional
+Maintainer: justaguylinux <jag@justaguylinux.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://github.com/pop-os/cosmic-epoch
+Vcs-Browser: https://github.com/pop-os/cosmic-epoch
+Vcs-Git: https://github.com/pop-os/cosmic-epoch.git
+
+Package: cosmic-desktop
+Architecture: all
+Depends: ${misc:Depends},
+ cosmic-session (= ${source:Version}),
+ cosmic-greeter (= ${source:Version}),
+ cosmic-icons (= ${source:Version}),
+ cosmic-wallpapers (= ${source:Version}),
+ cosmic-term (= ${source:Version}),
+ cosmic-files (= ${source:Version}),
+ cosmic-edit (= ${source:Version}),
+ cosmic-store (= ${source:Version}),
+ cosmic-player (= ${source:Version}),
+ cosmic-screenshot (= ${source:Version})
+Description: COSMIC desktop environment (metapackage)
+ The COSMIC desktop environment from System76, built from the upstream
+ cosmic-epoch source release for Debian 13 (trixie).
+ .
+ This metapackage pulls in the full desktop: the session core, greeter,
+ icons, wallpapers, and the bundled applications. Install this for a complete
+ COSMIC experience; install the individual packages for a minimal setup.
+
+Package: cosmic-session
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends},
+ dbus,
+ cosmic-icons (= ${source:Version})
+Recommends: cosmic-wallpapers,
+ cosmic-greeter,
+ pipewire,
+ wireplumber,
+ network-manager,
+ mesa-vulkan-drivers,
+ polkitd,
+ xdg-desktop-portal,
+ xdg-desktop-portal-gtk,
+ fonts-noto
+Description: COSMIC desktop environment (session core)
+ The core of the COSMIC desktop: the compositor (cosmic-comp), session,
+ panel, applets, application library, launcher (and pop-launcher backend),
+ settings, settings-daemon, workspaces, notifications, OSD, background, idle,
+ randr, initial-setup, and the COSMIC XDG desktop portal.
+ .
+ Provides a Wayland session entry so a compatible display manager can launch
+ "COSMIC". Written in Rust on the libcosmic toolkit.
+
+Package: cosmic-greeter
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends},
+ greetd
+Recommends: cosmic-session
+Description: COSMIC desktop environment (greeter / login manager)
+ The COSMIC greeter, the login manager component of the COSMIC desktop.
+ .
+ The greeter ships a systemd service and a display-manager configuration but
+ this package does NOT enable it automatically; enabling it (and disabling any
+ existing display manager) is left to the administrator.
+
+Package: cosmic-icons
+Architecture: all
+Depends: ${misc:Depends}
+Description: COSMIC desktop environment (icon theme)
+ The COSMIC icon theme used by the desktop and its applications.
+
+Package: cosmic-wallpapers
+Architecture: all
+Depends: ${misc:Depends}
+Description: COSMIC desktop environment (wallpapers)
+ The default wallpaper collection for the COSMIC desktop. Large; split out so
+ it is not re-downloaded on every desktop update.
+
+Package: cosmic-term
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: fonts-noto, fonts-noto-color-emoji
+Description: Terminal emulator for the COSMIC desktop
+ COSMIC Term, the terminal emulator of the COSMIC desktop. A standalone
+ libcosmic application that also runs under any Wayland compositor.
+
+Package: cosmic-files
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: File manager for the COSMIC desktop
+ COSMIC Files, the file manager of the COSMIC desktop.
+
+Package: cosmic-edit
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Text editor for the COSMIC desktop
+ COSMIC Edit, the text editor of the COSMIC desktop.
+
+Package: cosmic-store
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: flatpak
+Description: App store for the COSMIC desktop
+ COSMIC Store, the application store of the COSMIC desktop.
+
+Package: cosmic-player
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Media player for the COSMIC desktop
+ COSMIC Player, the media player of the COSMIC desktop.
+
+Package: cosmic-screenshot
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Screenshot tool for the COSMIC desktop
+ COSMIC Screenshot, the screenshot utility of the COSMIC desktop.

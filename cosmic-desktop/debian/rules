@@ -1,0 +1,36 @@
+#!/usr/bin/make -f
+
+STAGE := /tmp/stage
+# Binary packages that carry files (cosmic-desktop is an empty metapackage).
+FILE_PKGS := cosmic-session cosmic-greeter cosmic-icons cosmic-wallpapers \
+             cosmic-term cosmic-files cosmic-edit cosmic-store cosmic-player \
+             cosmic-screenshot
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	# Built upstream inside the Docker image
+
+override_dh_auto_install:
+	set -e; for p in $(FILE_PKGS); do \
+	    if [ -d "$(STAGE)/$$p" ]; then \
+	        mkdir -p "debian/$$p"; \
+	        cp -a "$(STAGE)/$$p/." "debian/$$p/"; \
+	    else \
+	        echo "WARNING: no staged tree for $$p at $(STAGE)/$$p"; \
+	    fi; \
+	done
+
+override_dh_shlibdeps:
+	dh_shlibdeps --dpkg-shlibdeps-params=--ignore-missing-info
+
+override_dh_installsystemd:
+	# Register units (daemon-reload) but never auto-enable/start. The greeter is
+	# enabled deliberately by the admin via scripts/enable-cosmic-greeter.sh.
+	dh_installsystemd --no-enable --no-start
+
+override_dh_strip:
+	# Strip the large Rust release binaries; do not emit -dbgsym packages
+	# (we don't ship debug symbols for this from-source repackage).
+	dh_strip --no-automatic-dbgsym

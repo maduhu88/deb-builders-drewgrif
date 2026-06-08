@@ -14,6 +14,7 @@ Scripts and Debian packaging for building `.deb` packages of software that doesn
 | [helium](helium/) | Binary repackage | Privacy-focused Chromium browser |
 | [zen](zen/) | Binary repackage (Docker) | Firefox-based privacy browser |
 | [fzf](fzf/) | Binary repackage | General-purpose command-line fuzzy finder |
+| [cosmic-desktop](cosmic-desktop/) | Source build (Docker) | Full COSMIC desktop for Debian 13, split into grouped packages + metapackage (includes cosmic-term, files, edit, store, etc.) |
 
 ## Quick Start
 
@@ -28,6 +29,7 @@ Each package has its own build script:
 ./helium/scripts/build-deb.sh [version]
 ./zen/scripts/build-deb.sh [version]
 ./fzf/scripts/build-deb.sh [version]
+./cosmic-desktop/scripts/build-deb.sh [version]
 ```
 
 All scripts auto-detect the latest upstream version if none is provided. See each package's README for prerequisites and details.

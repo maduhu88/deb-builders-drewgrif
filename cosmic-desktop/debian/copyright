@@ -1,0 +1,38 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: cosmic-epoch
+Upstream-Contact: System76 <info@system76.com>
+Source: https://github.com/pop-os/cosmic-epoch
+
+Files: *
+Copyright: 2023-2026 System76
+License: GPL-3.0
+
+Files: debian/*
+Copyright: 2026 justaguylinux
+License: GPL-2+
+
+Comment:
+ cosmic-epoch is a collection of components, each with its own upstream
+ repository and license. The COSMIC code is GPL-3.0. The cosmic-wallpapers
+ and cosmic-icons assets are distributed under their own (typically
+ Creative Commons) terms; see the respective upstream repositories:
+ https://github.com/pop-os/cosmic-wallpapers and
+ https://github.com/pop-os/cosmic-icons for the authoritative per-file
+ licensing. Verify and expand this file before publishing the packages.
+
+License: GPL-3.0
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, version 3 of the License.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 3 can be found in "/usr/share/common-licenses/GPL-3".
+
+License: GPL-2+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 2 of the License, or
+ (at your option) any later version.
+ .
+ On Debian systems, the complete text of the GNU General Public License
+ version 2 can be found in "/usr/share/common-licenses/GPL-2".
