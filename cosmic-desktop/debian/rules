@@ -26,9 +26,14 @@ override_dh_shlibdeps:
 	dh_shlibdeps --dpkg-shlibdeps-params=--ignore-missing-info
 
 override_dh_installsystemd:
-	# Register units (daemon-reload) but never auto-enable/start. The greeter is
-	# enabled deliberately by the admin via scripts/enable-cosmic-greeter.sh.
-	dh_installsystemd --no-enable --no-start
+	# cosmic-greeter is a display manager. Enable its units; the greeter itself
+	# is started at the next boot via the display-manager.service symlink that
+	# its debconf postinst sets up (so --no-start here), and the daemon is
+	# enabled + started normally. Every other package only registers its units
+	# (no auto-enable/start) so installing the desktop never starts stray units.
+	dh_installsystemd -pcosmic-greeter --no-start cosmic-greeter.service
+	dh_installsystemd -pcosmic-greeter cosmic-greeter-daemon.service
+	dh_installsystemd --remaining-packages --no-enable --no-start
 
 override_dh_strip:
 	# Strip the large Rust release binaries; do not emit -dbgsym packages

@@ -59,27 +59,47 @@ sudo apt install ./cosmic-desktop_1.0.15-1_all.deb ./cosmic-*_1.0.15-1_*.deb
 Then pick "COSMIC" from your existing display manager's session list, or run
 `start-cosmic` from a TTY.
 
-### Using the COSMIC greeter as your login manager
+### The COSMIC greeter (login manager)
 
-Installing the packages never changes your login screen. To make COSMIC own the
-login screen, use the helper (reversible):
+`cosmic-greeter` registers itself as the system display manager **the standard
+Debian way**, via debconf — like `gdm3`/`lightdm`/`sddm`:
+
+- If no other display manager is installed, COSMIC is selected automatically.
+- If another DM is already present, debconf prompts you to choose.
+
+So on most systems `apt install cosmic-desktop` just gives you a COSMIC login
+screen on next boot. It drives
+[`greetd`](https://man.sr.ht/~kennylevinsen/greetd/)
+(`greetd --config /etc/greetd/cosmic-greeter.toml`), depends on `greetd`, and
+ships the systemd units, PAM stack (`/etc/pam.d/cosmic-greeter`), and greetd
+config.
+
+Check your boot target with `systemctl get-default`:
+
+- **`graphical.target`** → nothing more to do; reboot into COSMIC. (No
+  `set-default` needed — it's already graphical.)
+- **`multi-user.target`** (minimal / console-boot, e.g. a netinst base) → also
+  switch to graphical boot:
+
+  ```bash
+  sudo systemctl set-default graphical.target
+  ```
+
+> **Non-standard login setups:** if you log in via autologin, `startx` /
+> `.xinitrc`, or a display manager that doesn't register with Debian's
+> `display-manager` system (e.g. `ly`), COSMIC takes over the
+> `display-manager.service` slot. Disable your previous login method first so
+> two managers don't fight over the console. (Standard DMs — gdm3, lightdm,
+> sddm — coordinate automatically via the debconf prompt above.)
+
+**Manual override (reversible):** to switch the active DM to/from COSMIC
+yourself — e.g. to revert without uninstalling — use the helper:
 
 ```bash
-sudo ./scripts/enable-cosmic-greeter.sh enable    # switch to cosmic-greeter
+sudo ./scripts/enable-cosmic-greeter.sh enable    # force cosmic-greeter as DM
 sudo ./scripts/enable-cosmic-greeter.sh status    # inspect current state
 sudo ./scripts/enable-cosmic-greeter.sh disable   # revert to previous DM
 ```
-
-The `cosmic-greeter` package drives [`greetd`](https://man.sr.ht/~kennylevinsen/greetd/)
-(`greetd --config /etc/greetd/cosmic-greeter.toml`), so it depends on `greetd`
-and ships the systemd units, PAM stack (`/etc/pam.d/cosmic-greeter`), and greetd
-config. None of those are auto-enabled — the helper does the
-`display-manager.service` switch deliberately.
-
-> Why a helper and not a packaged `postinst`? Auto-registering a display manager
-> (and disabling your current one) on package install is intrusive and easy to
-> get wrong on a remote/headless box. The helper keeps that an explicit,
-> reversible, opt-in action.
 
 ## How it works
 

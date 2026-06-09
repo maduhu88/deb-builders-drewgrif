@@ -7,7 +7,7 @@ _root_dir="$(cd "$_current_dir/.." && pwd)"
 # Configuration
 RUST_VERSION="1.93.0"
 DEBIAN_DIST="${2:-trixie}"
-BUILD_VERSION="1"
+BUILD_VERSION="2"
 
 if [ -z "${1:-}" ]; then
     echo "Fetching latest cosmic-epoch version from GitHub..."

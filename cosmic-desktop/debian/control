@@ -60,10 +60,13 @@ Depends: ${shlibs:Depends}, ${misc:Depends},
 Recommends: cosmic-session
 Description: COSMIC desktop environment (greeter / login manager)
  The COSMIC greeter, the login manager component of the COSMIC desktop.
+ Built on greetd.
  .
- The greeter ships a systemd service and a display-manager configuration but
- this package does NOT enable it automatically; enabling it (and disabling any
- existing display manager) is left to the administrator.
+ Installing this package registers COSMIC as the system display manager via
+ debconf, the standard Debian way: it is selected automatically if no other
+ display manager is installed, and prompts you to choose if one already exists.
+ On a minimal (console-boot) system you may also need to switch the default
+ boot target: sudo systemctl set-default graphical.target
 
 Package: cosmic-icons
 Architecture: all

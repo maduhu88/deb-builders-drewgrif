@@ -76,6 +76,17 @@ RUN bash /build/stage-split.sh
 # Copy debian packaging files (multi-binary-package control).
 COPY debian/ /build/debian/
 
+# Make cosmic-greeter a proper Debian display manager: pull its upstream debconf
+# display-manager registration (postinst/prerm/config/templates) from the
+# checkout so installing the package registers + enables the COSMIC login screen
+# (prompting only if another display manager is already present). Version-synced
+# to the epoch tag by copying from the submodule rather than vendoring.
+RUN cp /build/cosmic-epoch/cosmic-greeter/debian/cosmic-greeter.postinst  /build/debian/cosmic-greeter.postinst \
+ && cp /build/cosmic-epoch/cosmic-greeter/debian/cosmic-greeter.prerm     /build/debian/cosmic-greeter.prerm \
+ && cp /build/cosmic-epoch/cosmic-greeter/debian/cosmic-greeter.config    /build/debian/cosmic-greeter.config \
+ && cp /build/cosmic-epoch/cosmic-greeter/debian/cosmic-greeter.templates /build/debian/cosmic-greeter.templates \
+ && chmod 0755 /build/debian/cosmic-greeter.postinst /build/debian/cosmic-greeter.prerm /build/debian/cosmic-greeter.config
+
 # Generate changelog.
 RUN printf 'cosmic-desktop (%s-%s) unstable; urgency=medium\n\n  * Built from upstream source release epoch-%s\n\n -- justaguylinux <jag@justaguylinux.com>  %s\n' \
     "${COSMIC_VERSION}" "${BUILD_VERSION}" "${COSMIC_VERSION}" "$(date -R)" \
