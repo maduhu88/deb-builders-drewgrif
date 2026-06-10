@@ -2,7 +2,7 @@ ARG DEBIAN_DIST=trixie
 FROM debian:${DEBIAN_DIST}-slim
 
 ARG LY_VERSION=1.3.2
-ARG ZIG_VERSION=0.15.2
+ARG ZIG_VERSION=0.16.0
 ARG BUILD_VERSION=1
 
 RUN apt-get update && apt-get install -y --no-install-recommends \

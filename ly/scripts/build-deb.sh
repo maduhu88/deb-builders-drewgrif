@@ -5,7 +5,7 @@ _current_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
 _root_dir="$(cd "$_current_dir/.." && pwd)"
 
 # Configuration
-ZIG_VERSION="0.15.2"
+ZIG_VERSION="0.16.0"
 DEBIAN_DIST="${2:-trixie}"
 BUILD_VERSION="1"
 
