@@ -33,17 +33,23 @@ Package: cosmic-session
 Architecture: amd64
 Depends: ${shlibs:Depends}, ${misc:Depends},
  dbus,
- cosmic-icons (= ${source:Version})
+ cosmic-icons (= ${source:Version}),
+ libegl1,
+ libgles2,
+ libgbm1
 Recommends: cosmic-wallpapers,
  cosmic-greeter,
+ libgl1-mesa-dri,
+ libegl-mesa0,
+ mesa-vulkan-drivers,
  pipewire,
  wireplumber,
  network-manager,
- mesa-vulkan-drivers,
  polkitd,
  xdg-desktop-portal,
  xdg-desktop-portal-gtk,
  fonts-noto
+Suggests: nvidia-driver
 Description: COSMIC desktop environment (session core)
  The core of the COSMIC desktop: the compositor (cosmic-comp), session,
  panel, applets, application library, launcher (and pop-launcher backend),

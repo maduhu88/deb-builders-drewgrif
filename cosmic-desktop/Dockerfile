@@ -85,6 +85,8 @@ RUN cp /build/cosmic-epoch/cosmic-greeter/debian/cosmic-greeter.postinst  /build
  && cp /build/cosmic-epoch/cosmic-greeter/debian/cosmic-greeter.prerm     /build/debian/cosmic-greeter.prerm \
  && cp /build/cosmic-epoch/cosmic-greeter/debian/cosmic-greeter.config    /build/debian/cosmic-greeter.config \
  && cp /build/cosmic-epoch/cosmic-greeter/debian/cosmic-greeter.templates /build/debian/cosmic-greeter.templates \
+ && cp /build/cosmic-epoch/cosmic-greeter/debian/cosmic-greeter.sysusers  /build/debian/cosmic-greeter.sysusers \
+ && cp /build/cosmic-epoch/cosmic-greeter/debian/cosmic-greeter.tmpfiles  /build/debian/cosmic-greeter.tmpfiles \
  && chmod 0755 /build/debian/cosmic-greeter.postinst /build/debian/cosmic-greeter.prerm /build/debian/cosmic-greeter.config
 
 # Generate changelog.

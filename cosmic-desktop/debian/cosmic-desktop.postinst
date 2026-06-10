@@ -1,0 +1,22 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    configure)
+        # On a console-default (minimal) system, switch to graphical boot so the
+        # COSMIC login screen actually starts at boot. Only ever act on
+        # multi-user.target — never override an already-graphical or custom
+        # default target. A system that already has a display manager is already
+        # at graphical.target, so this is a no-op there.
+        if command -v systemctl >/dev/null 2>&1; then
+            if [ "$(systemctl get-default 2>/dev/null)" = "multi-user.target" ]; then
+                echo "cosmic-desktop: setting default boot target to graphical.target"
+                systemctl set-default graphical.target >/dev/null 2>&1 || true
+            fi
+        fi
+        ;;
+esac
+
+#DEBHELPER#
+
+exit 0

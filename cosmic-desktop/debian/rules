@@ -25,6 +25,13 @@ override_dh_auto_install:
 override_dh_shlibdeps:
 	dh_shlibdeps --dpkg-shlibdeps-params=--ignore-missing-info
 
+# dh_installsysusers is NOT in trixie debhelper's default sequence (unlike
+# dh_installtmpfiles), so the cosmic-greeter system user never got created.
+# Invoke it explicitly, and BEFORE dh_installtmpfiles so the user exists before
+# tmpfiles creates (and chowns) its home directory.
+execute_before_dh_installtmpfiles:
+	dh_installsysusers
+
 override_dh_installsystemd:
 	# cosmic-greeter is a display manager. Enable its units; the greeter itself
 	# is started at the next boot via the display-manager.service symlink that

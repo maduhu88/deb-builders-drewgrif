@@ -1,5 +1,18 @@
-cosmic-desktop (1.0.15-2) unstable; urgency=medium
+cosmic-desktop (1.0.15-4) unstable; urgency=medium
 
-  * Built from upstream source release epoch-1.0.15
+  * cosmic-session: depend on the vendor-neutral GLVND/GBM libraries
+    cosmic-comp dlopen()s at runtime (libegl1, libgles2, libgbm1). dh_shlibdeps
+    cannot see dlopen'd libs, so a minimal install was missing libEGL.so.1 and
+    the compositor panicked. The Mesa driver implementation (libgl1-mesa-dri,
+    libegl-mesa0, mesa-vulkan-drivers) is Recommended, not depended on, so
+    NVIDIA users (nvidia-driver provides its own GLVND backends) are not forced
+    to install Mesa; the GLVND dispatcher loads whichever backend is present.
+  * cosmic-greeter: create the cosmic-greeter system user on install. Build via
+    `just install-debian` and ship debian/cosmic-greeter.{sysusers,tmpfiles} so
+    dh_installsysusers/dh_installtmpfiles create the user and its home dir in
+    the right order (previously only the home dir was created, no user).
+  * cosmic-desktop metapackage: on console-default (multi-user.target) systems,
+    set graphical.target as the default boot target so the login screen starts
+    at boot. Guarded so it never overrides an already-graphical/custom target.
 
- -- justaguylinux <jag@justaguylinux.com>  Mon, 08 Jun 2026 22:24:53 -0400
+ -- justaguylinux <jag@justaguylinux.com>  Tue, 09 Jun 2026 19:45:00 -0400

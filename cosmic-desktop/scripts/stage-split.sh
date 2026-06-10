@@ -17,11 +17,15 @@ just rootdir="$R/cosmic-player"     prefix="$PFX" cosmic-player/install
 just rootdir="$R/cosmic-screenshot" prefix="$PFX" cosmic-screenshot/install
 
 # --- Greeter (login piece) -------------------------------------------------
-just rootdir="$R/cosmic-greeter"    prefix="$PFX" cosmic-greeter/install
-# cosmic-greeter's `just install` ships only the binaries + dbus conf +
-# sysusers/tmpfiles. The systemd units, PAM stack, and greetd config live in the
-# component's own debian/ packaging, which our build path bypasses. Pull them
-# from the checkout so the greeter can actually run as a login manager.
+# Use install-debian (binaries + dbus only). The sysusers.d/tmpfiles.d configs
+# and their user/dir creation are handled by dh via the debian/cosmic-greeter.
+# {sysusers,tmpfiles} source files (copied in the Dockerfile) — that is how
+# upstream packages it, and it ensures the cosmic-greeter user is actually
+# created on install (plain `just install` drops the .conf but no user gets made).
+just rootdir="$R/cosmic-greeter"    prefix="$PFX" cosmic-greeter/install-debian
+# The systemd units, PAM stack, and greetd config live in the component's own
+# debian/ packaging, which our build path bypasses. Pull them from the checkout
+# so the greeter can actually run as a login manager.
 GRE="$R/cosmic-greeter"
 install -Dm0644 cosmic-greeter/debian/cosmic-greeter.service \
     "$GRE/usr/lib/systemd/system/cosmic-greeter.service"
