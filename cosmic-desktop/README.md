@@ -64,11 +64,28 @@ Then pick "COSMIC" from your existing display manager's session list, or run
 `cosmic-greeter` registers itself as the system display manager **the standard
 Debian way**, via debconf — like `gdm3`/`lightdm`/`sddm`:
 
-- If no other display manager is installed, COSMIC is selected automatically.
-- If another DM is already present, debconf prompts you to choose.
+- If another DM is already registered with debconf, you get the standard
+  "Default display manager" prompt to choose between them.
+- If cosmic-greeter is the only registered DM, you get a direct yes/no:
+  **"Make COSMIC your system login manager?"** (defaults to yes). Answer **no**
+  and cosmic-greeter does *not* claim `display-manager.service` — your existing
+  login method is left untouched. This opt-out is specific to this build; it
+  closes the gap where upstream would silently take the slot when no other
+  *registered* DM exists (e.g. autologin, `startx`, or a hand-enabled SDDM/`ly`).
 
-So on most systems `apt install cosmic-desktop` just gives you a COSMIC login
-screen on next boot. It drives
+To switch **to** COSMIC later, run `sudo dpkg-reconfigure cosmic-greeter` and
+answer yes. To switch **away** from COSMIC, use
+`sudo ./scripts/enable-cosmic-greeter.sh disable` (the helper restores your
+previous DM; a plain reconfigure-decline does not undo an existing takeover,
+deliberately, so it can't clobber a hand-enabled SDDM).
+
+> One edge case: on a machine with **no login manager at all**, declining still
+> leaves `greetd`'s minimal text login, because `greetd` is COSMIC's backend and
+> auto-enables itself. Run `sudo systemctl disable greetd.service` if you want no
+> login screen there.
+
+So on most systems `apt install cosmic-desktop` (accepting the default) gives you
+a COSMIC login screen on next boot. It drives
 [`greetd`](https://man.sr.ht/~kennylevinsen/greetd/)
 (`greetd --config /etc/greetd/cosmic-greeter.toml`), depends on `greetd`, and
 ships the systemd units, PAM stack (`/etc/pam.d/cosmic-greeter`), and greetd
@@ -87,10 +104,12 @@ Check your boot target with `systemctl get-default`:
 
 > **Non-standard login setups:** if you log in via autologin, `startx` /
 > `.xinitrc`, or a display manager that doesn't register with Debian's
-> `display-manager` system (e.g. `ly`), COSMIC takes over the
-> `display-manager.service` slot. Disable your previous login method first so
-> two managers don't fight over the console. (Standard DMs — gdm3, lightdm,
-> sddm — coordinate automatically via the debconf prompt above.)
+> `display-manager` system (e.g. `ly`), debconf can't see it — so on install
+> you get the **"Make COSMIC your system login manager?"** question. Answer
+> **no** to keep your current method, or **yes** to let COSMIC take the
+> `display-manager.service` slot (disable the other one first so they don't
+> fight over the console). Standard DMs — gdm3, lightdm, sddm — are visible to
+> debconf and coordinate via the "Default display manager" prompt instead.
 
 > **Tested target:** these packages are built and tested on **Debian 13
 > (trixie)**. Running them on **testing/forky** or **sid** is unvalidated — the

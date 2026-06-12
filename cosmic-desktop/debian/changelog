@@ -1,18 +1,25 @@
-cosmic-desktop (1.0.15-4) unstable; urgency=medium
+cosmic-desktop (1.0.15-5) unstable; urgency=medium
 
-  * cosmic-session: depend on the vendor-neutral GLVND/GBM libraries
-    cosmic-comp dlopen()s at runtime (libegl1, libgles2, libgbm1). dh_shlibdeps
-    cannot see dlopen'd libs, so a minimal install was missing libEGL.so.1 and
-    the compositor panicked. The Mesa driver implementation (libgl1-mesa-dri,
-    libegl-mesa0, mesa-vulkan-drivers) is Recommended, not depended on, so
-    NVIDIA users (nvidia-driver provides its own GLVND backends) are not forced
-    to install Mesa; the GLVND dispatcher loads whichever backend is present.
-  * cosmic-greeter: create the cosmic-greeter system user on install. Build via
-    `just install-debian` and ship debian/cosmic-greeter.{sysusers,tmpfiles} so
-    dh_installsysusers/dh_installtmpfiles create the user and its home dir in
-    the right order (previously only the home dir was created, no user).
-  * cosmic-desktop metapackage: on console-default (multi-user.target) systems,
-    set graphical.target as the default boot target so the login screen starts
-    at boot. Guarded so it never overrides an already-graphical/custom target.
+  * cosmic-greeter: offer a real opt-out for the display-manager takeover.
+    Upstream's debconf only offers a choice when another *registered* display
+    manager is present; when cosmic-greeter is the only registered DM it claimed
+    display-manager.service with no choice at all, silently displacing login
+    methods that don't register with debconf (autologin, startx, a hand-enabled
+    SDDM or ly). Add a boolean question ("Make COSMIC your system login
+    manager?", default yes) shown only in that sole-DM case, and gate the
+    upstream postinst's DM logic on the answer: decline and cosmic-greeter does
+    not touch display-manager.service, so an existing login manager is left
+    untouched. The gate is owners-scoped — when another DM is registered it stays
+    open and the standard "Default display manager" select governs exactly as
+    upstream, so multi-DM switching is unaffected. dpkg-reconfigure to yes
+    reliably (re)claims the slot even after a prior decline.
+  * cosmic-desktop metapackage: document the greeter takeover in the long
+    description and point at `--no-install-recommends cosmic-session` for running
+    COSMIC under an existing display manager.
+  * docs: correct stale README/script claims that the greeter is "not
+    auto-enabled" / "never hijacks your login screen"; document the opt-out, the
+    revert path (scripts/enable-cosmic-greeter.sh disable), and the greetd
+    text-login edge on a DM-less box; note trixie is the tested build target
+    (forky/sid unvalidated).
 
- -- justaguylinux <jag@justaguylinux.com>  Tue, 09 Jun 2026 19:45:00 -0400
+ -- justaguylinux <jag@justaguylinux.com>  Fri, 12 Jun 2026 16:58:00 -0400

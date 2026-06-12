@@ -89,6 +89,73 @@ RUN cp /build/cosmic-epoch/cosmic-greeter/debian/cosmic-greeter.postinst  /build
  && cp /build/cosmic-epoch/cosmic-greeter/debian/cosmic-greeter.tmpfiles  /build/debian/cosmic-greeter.tmpfiles \
  && chmod 0755 /build/debian/cosmic-greeter.postinst /build/debian/cosmic-greeter.prerm /build/debian/cosmic-greeter.config
 
+# Real opt-out for the display-manager takeover. Upstream's debconf only offers a
+# choice when ANOTHER registered display manager is present; when cosmic-greeter
+# is the ONLY registered DM it claims display-manager.service with no choice at
+# all, silently displacing login methods that don't register with debconf
+# (autologin, startx, a hand-enabled SDDM or ly). We add a boolean question shown
+# in exactly that case, and gate the upstream postinst's DM logic on the answer:
+# decline and cosmic-greeter does NOT touch display-manager.service.
+#
+# 1) Boolean opt-out template.
+RUN printf '%s\n' \
+ '' \
+ 'Template: cosmic-greeter/make-default-dm' \
+ 'Type: boolean' \
+ 'Default: true' \
+ 'Description: Make COSMIC (cosmic-greeter) your system login manager?' \
+ ' cosmic-greeter can take over display-manager.service so the COSMIC login' \
+ ' screen starts on boot.' \
+ ' .' \
+ ' Accept to make COSMIC your login manager. Decline to keep your current' \
+ ' login method; you can switch to COSMIC later with "sudo dpkg-reconfigure' \
+ ' cosmic-greeter".' \
+ ' .' \
+ " If you log in through a method not registered with Debian's" \
+ ' display-manager system (autologin, startx, a manually enabled SDDM or ly),' \
+ ' declining leaves that method untouched.' \
+ >> /build/debian/cosmic-greeter.templates \
+ && sed -i '/^exit 0$/d' /build/debian/cosmic-greeter.config \
+ && printf '%s\n' \
+ '' \
+ '# --- deb-builders: real opt-out when cosmic-greeter is the only registered DM' \
+ '# The select prompt above offers no real choice when we are the sole DM, so' \
+ '# ask directly instead of silently claiming display-manager.service. The' \
+ '# answer gates the takeover in postinst (COSMIC_MAKE_DEFAULT).' \
+ 'db_metaget shared/default-x-display-manager owners || true' \
+ 'if [ "$RET" = "cosmic-greeter" ]; then' \
+ '  db_input high cosmic-greeter/make-default-dm || true' \
+ '  db_go || true' \
+ '  if db_get cosmic-greeter/make-default-dm; then' \
+ '    if [ "$RET" = false ]; then' \
+ '      rm -f "$DEFAULT_DISPLAY_MANAGER_FILE.debconf-update" 2>/dev/null || true' \
+ '    else' \
+ '      # Accepted: force postinst to (re)claim the slot even when the shared' \
+ '      # default was already cosmic-greeter (e.g. dpkg-reconfigure after a' \
+ '      # decline), where upstream change-detection would otherwise skip it.' \
+ '      touch "$DEFAULT_DISPLAY_MANAGER_FILE.debconf-update" 2>/dev/null || true' \
+ '    fi' \
+ '  fi' \
+ 'fi' \
+ '' \
+ 'exit 0' \
+ >> /build/debian/cosmic-greeter.config
+
+# 3) Gate the upstream postinst's display-manager logic on the opt-out answer,
+#    but ONLY when cosmic-greeter is the sole registered DM. If another DM is
+#    registered (multi-DM), COSMIC_MAKE_DEFAULT stays true so the standard
+#    "Default display manager" select governs and we behave exactly like
+#    upstream. In the sole-DM case, the boolean gates both the
+#    /etc/X11/default-display-manager write and the display-manager.service
+#    symlink rewrite — declining leaves the slot, and any existing
+#    display-manager.service, untouched.
+RUN sed -i '/^DEFAULT_DISPLAY_MANAGER_FILE=/a COSMIC_MAKE_DEFAULT=true; if db_metaget shared/default-x-display-manager owners 2>/dev/null && [ "$RET" = cosmic-greeter ]; then db_get cosmic-greeter/make-default-dm 2>/dev/null && COSMIC_MAKE_DEFAULT="$RET" || true; fi' /build/debian/cosmic-greeter.postinst \
+ && sed -i 's/^if \(\[ -e \$DEFAULT_DISPLAY_MANAGER_FILE\.debconf-update \]\); then$/if [ "$COSMIC_MAKE_DEFAULT" = true ] \&\& \1; then/' /build/debian/cosmic-greeter.postinst \
+ && sed -i 's|^if \(\[ "\$1" = configure \] && \[ -d /etc/systemd/system/ \]\); then$|if [ "$COSMIC_MAKE_DEFAULT" = true ] \&\& \1; then|' /build/debian/cosmic-greeter.postinst \
+ && test "$(grep -c 'COSMIC_MAKE_DEFAULT' /build/debian/cosmic-greeter.postinst)" = 3 \
+ && sh -n /build/debian/cosmic-greeter.postinst \
+ && sh -n /build/debian/cosmic-greeter.config
+
 # Generate changelog.
 RUN printf 'cosmic-desktop (%s-%s) unstable; urgency=medium\n\n  * Built from upstream source release epoch-%s\n\n -- justaguylinux <jag@justaguylinux.com>  %s\n' \
     "${COSMIC_VERSION}" "${BUILD_VERSION}" "${COSMIC_VERSION}" "$(date -R)" \
