@@ -27,7 +27,13 @@ Description: COSMIC desktop environment (metapackage)
  .
  This metapackage pulls in the full desktop: the session core, greeter,
  icons, wallpapers, and the bundled applications. Install this for a complete
- COSMIC experience; install the individual packages for a minimal setup.
+ COSMIC experience, including the COSMIC login screen (cosmic-greeter, which
+ becomes the system display manager).
+ .
+ To run COSMIC under your existing display manager instead, install
+ cosmic-session (plus any apps you want) rather than this metapackage; it only
+ recommends cosmic-greeter, so "apt install --no-install-recommends
+ cosmic-session" gives you the desktop without taking over the login screen.
 
 Package: cosmic-session
 Architecture: amd64

@@ -19,7 +19,7 @@ uses for KDE/GNOME.
 |---------|------|----------|
 | `cosmic-desktop` | all | Metapackage → depends on everything below |
 | `cosmic-session` | amd64 | Compositor, session, panel, applets, app library, launcher (+ pop-launcher), settings, settings-daemon, workspaces, notifications, OSD, background, idle, randr, initial-setup, XDG portal |
-| `cosmic-greeter` | amd64 | Login manager (not auto-enabled) |
+| `cosmic-greeter` | amd64 | Login manager (registers as the system display manager via debconf — see below) |
 | `cosmic-icons` | all | Icon theme |
 | `cosmic-wallpapers` | all | Default wallpapers (large; split out) |
 | `cosmic-term` | amd64 | Terminal |
@@ -92,6 +92,15 @@ Check your boot target with `systemctl get-default`:
 > two managers don't fight over the console. (Standard DMs — gdm3, lightdm,
 > sddm — coordinate automatically via the debconf prompt above.)
 
+> **Tested target:** these packages are built and tested on **Debian 13
+> (trixie)**. Running them on **testing/forky** or **sid** is unvalidated — the
+> newer Mesa / PAM / systemd there can break the greeter at session start
+> (correct password accepted, then bounced straight back to the login screen as
+> `greetd` restarts the crashed session — looks like a rejected password but is
+> not). If login fails on a non-trixie system, check
+> `journalctl -b -t greetd` (the PAM verdict) and `journalctl -b _UID=$(id -u <user>)`
+> (the COSMIC session/compositor crash) before suspecting your password.
+
 **Manual override (reversible):** to switch the active DM to/from COSMIC
 yourself — e.g. to revert without uninstalling — use the helper:
 
@@ -129,8 +138,10 @@ First real build is most likely to need attention here:
   pointers, in the produced `cosmic-wallpapers` package.
 - **Per-package `shlibs` deps** are auto-computed; spot-check that
   `cosmic-session`'s `Depends` look sane (mesa, wayland, seat, input, etc.).
-- **Greeter enablement / display-manager integration** is deliberately left to
-  the admin via `scripts/enable-cosmic-greeter.sh`.
+- **Greeter enablement / display-manager integration** happens automatically via
+  debconf on install (see [The COSMIC greeter](#the-cosmic-greeter-login-manager)).
+  `scripts/enable-cosmic-greeter.sh` is the manual override for switching the
+  active DM to/from COSMIC after the fact.
 
 ## Component coverage
 

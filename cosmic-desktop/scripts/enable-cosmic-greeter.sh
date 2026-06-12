@@ -1,11 +1,15 @@
 #!/bin/bash
 #
-# enable-cosmic-greeter.sh — make (or unmake) cosmic-greeter the system login
-# manager on Debian 13. This is the imperative equivalent of the debconf
-# display-manager registration that upstream's debian/ packaging performs; we
-# keep it OUT of the package so installing cosmic-desktop never hijacks your
-# existing login screen. Run it only when you deliberately want COSMIC to own
-# the login screen.
+# enable-cosmic-greeter.sh — manually switch the active system login manager
+# to (or away from) cosmic-greeter on Debian 13.
+#
+# NOTE: the cosmic-greeter package ALREADY registers as the system display
+# manager via debconf on install (the standard Debian way: auto-selected if no
+# other DM is registered, prompts if one is). This script is the imperative
+# override for after the fact — forcing the switch, or reverting without
+# uninstalling. It is also the way to take over from a login manager that does
+# NOT register with debconf (autologin, startx, ly, or a hand-enabled SDDM),
+# which the debconf prompt cannot see.
 #
 # Usage:
 #   sudo ./enable-cosmic-greeter.sh enable     # switch login manager to cosmic-greeter
