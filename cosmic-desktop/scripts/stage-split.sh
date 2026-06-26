@@ -15,6 +15,7 @@ just rootdir="$R/cosmic-edit"       prefix="$PFX" cosmic-edit/install
 just rootdir="$R/cosmic-store"      prefix="$PFX" cosmic-store/install
 just rootdir="$R/cosmic-player"     prefix="$PFX" cosmic-player/install
 just rootdir="$R/cosmic-screenshot" prefix="$PFX" cosmic-screenshot/install
+just rootdir="$R/cosmic-monitor"    prefix="$PFX" cosmic-monitor/install
 
 # --- Greeter (login piece) -------------------------------------------------
 # Use install-debian (binaries + dbus only). The sysusers.d/tmpfiles.d configs

@@ -5,9 +5,9 @@ _current_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
 _root_dir="$(cd "$_current_dir/.." && pwd)"
 
 # Configuration
-RUST_VERSION="1.93.0"
+RUST_VERSION="1.95.0"
 DEBIAN_DIST="${2:-trixie}"
-BUILD_VERSION="5"
+BUILD_VERSION="1"
 
 if [ -z "${1:-}" ]; then
     echo "Fetching latest cosmic-epoch version from GitHub..."

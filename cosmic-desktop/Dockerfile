@@ -2,7 +2,7 @@ ARG DEBIAN_DIST=trixie
 FROM debian:${DEBIAN_DIST}-slim
 
 ARG COSMIC_VERSION=1.0.15
-ARG RUST_VERSION=1.93.0
+ARG RUST_VERSION=1.95.0
 ARG BUILD_VERSION=1
 
 # Build dependencies for the full COSMIC stack.
@@ -10,8 +10,9 @@ ARG BUILD_VERSION=1
 # (compositor needs seat/input/gbm/display-info, portal needs pipewire/pulse,
 # greeter needs pam, etc). We add Debian packaging tools and `just`. lld + mold
 # are the linkers the workspace expects. git-lfs in case the wallpaper/icon
-# submodules use LFS. Rust comes from rustup (not Debian's rust-all): libcosmic
-# 1.0 requires rustc >= 1.93, newer than trixie ships.
+# submodules use LFS. Rust comes from rustup (not Debian's rust-all): the COSMIC
+# 1.0.15 workspace requires rustc >= 1.95 (cosmic-monitor / sysinfo 0.39), newer
+# than trixie ships.
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     debhelper \

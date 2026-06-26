@@ -20,7 +20,8 @@ Depends: ${misc:Depends},
  cosmic-edit (= ${source:Version}),
  cosmic-store (= ${source:Version}),
  cosmic-player (= ${source:Version}),
- cosmic-screenshot (= ${source:Version})
+ cosmic-screenshot (= ${source:Version}),
+ cosmic-monitor (= ${source:Version})
 Description: COSMIC desktop environment (metapackage)
  The COSMIC desktop environment from System76, built from the upstream
  cosmic-epoch source release for Debian 13 (trixie).
@@ -131,3 +132,10 @@ Architecture: amd64
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Description: Screenshot tool for the COSMIC desktop
  COSMIC Screenshot, the screenshot utility of the COSMIC desktop.
+
+Package: cosmic-monitor
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: System monitor for the COSMIC desktop
+ COSMIC Monitor, the system monitor of the COSMIC desktop. Added upstream in
+ epoch-1.1.0; intended to replace gnome-system-monitor on Pop!_OS.

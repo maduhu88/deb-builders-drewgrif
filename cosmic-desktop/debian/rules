@@ -4,7 +4,7 @@ STAGE := /tmp/stage
 # Binary packages that carry files (cosmic-desktop is an empty metapackage).
 FILE_PKGS := cosmic-session cosmic-greeter cosmic-icons cosmic-wallpapers \
              cosmic-term cosmic-files cosmic-edit cosmic-store cosmic-player \
-             cosmic-screenshot
+             cosmic-screenshot cosmic-monitor
 
 %:
 	dh $@

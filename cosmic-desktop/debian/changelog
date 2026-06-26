@@ -1,25 +1,5 @@
-cosmic-desktop (1.0.15-5) unstable; urgency=medium
+cosmic-desktop (1.1.0-1) unstable; urgency=medium
 
-  * cosmic-greeter: offer a real opt-out for the display-manager takeover.
-    Upstream's debconf only offers a choice when another *registered* display
-    manager is present; when cosmic-greeter is the only registered DM it claimed
-    display-manager.service with no choice at all, silently displacing login
-    methods that don't register with debconf (autologin, startx, a hand-enabled
-    SDDM or ly). Add a boolean question ("Make COSMIC your system login
-    manager?", default yes) shown only in that sole-DM case, and gate the
-    upstream postinst's DM logic on the answer: decline and cosmic-greeter does
-    not touch display-manager.service, so an existing login manager is left
-    untouched. The gate is owners-scoped — when another DM is registered it stays
-    open and the standard "Default display manager" select governs exactly as
-    upstream, so multi-DM switching is unaffected. dpkg-reconfigure to yes
-    reliably (re)claims the slot even after a prior decline.
-  * cosmic-desktop metapackage: document the greeter takeover in the long
-    description and point at `--no-install-recommends cosmic-session` for running
-    COSMIC under an existing display manager.
-  * docs: correct stale README/script claims that the greeter is "not
-    auto-enabled" / "never hijacks your login screen"; document the opt-out, the
-    revert path (scripts/enable-cosmic-greeter.sh disable), and the greetd
-    text-login edge on a DM-less box; note trixie is the tested build target
-    (forky/sid unvalidated).
+  * Built from upstream source release epoch-1.1.0
 
- -- justaguylinux <jag@justaguylinux.com>  Fri, 12 Jun 2026 16:58:00 -0400
+ -- justaguylinux <jag@justaguylinux.com>  Thu, 25 Jun 2026 19:34:48 -0400
