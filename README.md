@@ -15,6 +15,7 @@ Scripts and Debian packaging for building `.deb` packages of software that doesn
 | [zen](zen/) | Binary repackage (Docker) | Firefox-based privacy browser |
 | [fzf](fzf/) | Binary repackage | General-purpose command-line fuzzy finder |
 | [cosmic-desktop](cosmic-desktop/) | Source build (Docker) | Full COSMIC desktop for Debian 13, split into grouped packages + metapackage (includes cosmic-term, files, edit, store, etc.) |
+| [quickshell](quickshell/) | Source build (Docker) | QtQuick/QML toolkit for building desktop shells, bars, and widgets (Wayland/X11) |
 
 ## Quick Start
 
@@ -30,6 +31,7 @@ Each package has its own build script:
 ./zen/scripts/build-deb.sh [version]
 ./fzf/scripts/build-deb.sh [version]
 ./cosmic-desktop/scripts/build-deb.sh [version]
+./quickshell/scripts/build-deb.sh [version]
 ```
 
 All scripts auto-detect the latest upstream version if none is provided. See each package's README for prerequisites and details.
@@ -42,7 +44,7 @@ Native source builds (`geany`, `rofi`, `picom`) and binary repackages built on t
 sudo apt install build-essential debhelper devscripts wget curl
 ```
 
-Docker-based builders (`ghostty`, `ly`, `zen`) need only Docker on the host:
+Docker-based builders (`ghostty`, `ly`, `zen`, `cosmic-desktop`, `quickshell`) need only Docker on the host:
 
 ```bash
 sudo apt install docker.io

@@ -1,0 +1,25 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	# Configured + built upstream inside the Docker image
+
+override_dh_auto_build:
+	# No build needed - using staged install from the Docker build
+
+override_dh_auto_install:
+	mkdir -p debian/quickshell
+	cp -a /tmp/quickshell-install/. debian/quickshell/
+
+override_dh_shlibdeps:
+	# Quickshell links private Qt libs whose shlibs may lack symbol info;
+	# ignore-missing-info keeps shlibdeps from failing while still generating
+	# the versioned Qt runtime Depends (the ABI pin to this release's Qt).
+	dh_shlibdeps --dpkg-shlibdeps-params=--ignore-missing-info
+
+override_dh_strip:
+	# Strip the release binary; do not emit a -dbgsym package (we don't ship
+	# debug symbols for this from-source repackage).
+	dh_strip --no-automatic-dbgsym

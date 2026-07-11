@@ -1,0 +1,35 @@
+Source: quickshell
+Section: x11
+Priority: optional
+Maintainer: justaguylinux <jag@justaguylinux.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://quickshell.org
+Vcs-Browser: https://git.outfoxxed.me/quickshell/quickshell
+Vcs-Git: https://git.outfoxxed.me/quickshell/quickshell.git
+
+Package: quickshell
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: qml6-module-qtquick,
+ qml6-module-qtquick-window,
+ qml6-module-qtquick-controls,
+ qml6-module-qtquick-layouts,
+ qml6-module-qtquick-shapes,
+ qml6-module-qt-labs-platform,
+ qt6-qpa-plugins
+Suggests: fonts-noto
+Description: QtQuick-based toolkit for building desktop shells
+ Quickshell is a flexible toolkit for building desktop shells, panels, bars,
+ widgets, and overlays using Qt6 and QML. It targets Wayland compositors
+ (with first-class Hyprland and i3/Sway integration) as well as X11, and
+ exposes system services -- notifications, system tray / status notifiers,
+ MPRIS media control, PipeWire audio, PAM authentication, and Polkit -- as
+ declarative QML types.
+ .
+ This package is built from the official upstream source release.
+ .
+ NOTE: Quickshell links against Qt's private APIs and is built against the
+ exact Qt version shipped in this Debian release (Qt 6.8 on trixie). It must
+ be rebuilt for any release that ships a different Qt; mixing it with a Qt
+ from another source can cause ABI-mismatch crashes.
