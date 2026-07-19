@@ -61,7 +61,8 @@ make  -C cosmic-workspaces-epoch install DESTDIR="$SES" prefix="$PFX"
 # NOTE: upstream invokes pop-launcher/install WITHOUT a prefix override, so it
 # uses pop-launcher's own default. Match upstream, then normalize below.
 just  rootdir="$SES" pop-launcher/install
-make  -C xdg-desktop-portal-cosmic install DESTDIR="$SES" prefix="$PFX"
+# epoch-1.2.0 migrated the portal from make to just (Makefile removed).
+just  rootdir="$SES" prefix="$PFX" xdg-desktop-portal-cosmic/install
 
 # Normalize any /usr/local payload (e.g. from pop-launcher's default prefix)
 # into /usr, since dh_usrlocal forbids /usr/local in packages.

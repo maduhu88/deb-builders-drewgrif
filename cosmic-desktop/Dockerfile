@@ -1,7 +1,7 @@
 ARG DEBIAN_DIST=trixie
 FROM debian:${DEBIAN_DIST}-slim
 
-ARG COSMIC_VERSION=1.0.15
+ARG COSMIC_VERSION=1.3.0
 ARG RUST_VERSION=1.95.0
 ARG BUILD_VERSION=1
 
@@ -11,8 +11,8 @@ ARG BUILD_VERSION=1
 # greeter needs pam, etc). We add Debian packaging tools and `just`. lld + mold
 # are the linkers the workspace expects. git-lfs in case the wallpaper/icon
 # submodules use LFS. Rust comes from rustup (not Debian's rust-all): the COSMIC
-# 1.0.15 workspace requires rustc >= 1.95 (cosmic-monitor / sysinfo 0.39), newer
-# than trixie ships.
+# workspace requires rustc >= 1.95 (cosmic-monitor / sysinfo 0.39), newer than
+# trixie ships. libdav1d-dev: AVIF decode (image/avif-native) since epoch-1.3.0.
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     debhelper \
@@ -27,6 +27,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     lld \
     mold \
     libclang-dev \
+    libdav1d-dev \
     libdbus-1-dev \
     libdisplay-info-dev \
     libexpat1-dev \
@@ -65,6 +66,14 @@ RUN git clone --depth 1 --shallow-submodules --recurse-submodules \
     https://github.com/pop-os/cosmic-epoch.git
 
 WORKDIR /build/cosmic-epoch
+
+# epoch-1.2.0 migrated xdg-desktop-portal-cosmic from make to just (Makefile
+# removed), but the meta justfile still invokes make on it — rewrite that line
+# to the portal's own recipe (`build` is release-profile by default). The grep
+# asserts the stale line is still present so this dies loudly, not silently,
+# when upstream fixes their justfile.
+RUN grep -q '{{ make }} -C xdg-desktop-portal-cosmic all' justfile \
+ && sed -i 's|{{ make }} -C xdg-desktop-portal-cosmic all|{{ just }} xdg-desktop-portal-cosmic/build|' justfile
 
 # Compile the whole workspace (release). This is the long, disk-heavy layer.
 RUN just build
