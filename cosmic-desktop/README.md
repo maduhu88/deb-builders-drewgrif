@@ -202,6 +202,33 @@ Log out of COSMIC and back in. (Substitute the relevant `*.desktop` name for
 other agents.) Do **not** purge the agent package — that breaks polkit prompts
 in your other desktop/WM sessions.
 
+### Logging in from lightdm may crash back to the login screen
+
+Selecting the COSMIC session from **lightdm** can fail: the password is
+accepted, then you're bounced straight back to lightdm. The same session starts
+fine from a console login (`start-cosmic`) or from cosmic-greeter — the
+packages are healthy; it's the lightdm launch path that's fragile.
+
+The signature is `xhost`/`xrdb` "unable to open display" errors in
+`~/.xsession-errors`: Debian's lightdm runs **every** session — Wayland ones
+included — through the X11 startup scripts in `/etc/X11/Xsession.d`
+(`session-wrapper=/etc/X11/Xsession`), and COSMIC's multi-stage startup
+(`start-cosmic` → systemd user units → D-Bus) doesn't reliably survive the
+environment that produces. Simpler compositors (e.g. sway) often launch from
+lightdm without trouble, so this is a COSMIC/lightdm interaction, not a blanket
+lightdm-Wayland failure.
+
+Fix — use cosmic-greeter for login (the supported path for these packages):
+
+```bash
+sudo dpkg-reconfigure cosmic-greeter
+```
+
+and pick **cosmic-greeter** at the prompt. This is fully reversible (rerun and
+pick your old DM — lightdm stays installed), and your other desktops still
+appear in cosmic-greeter's session picker. lightdm-launched COSMIC is a known
+rough edge with no planned workaround in the packages.
+
 ## Credits
 
 Thanks to [System76](https://system76.com/) and the
