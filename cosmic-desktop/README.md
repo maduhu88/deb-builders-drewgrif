@@ -8,10 +8,10 @@ meta-repo **once** in a clean container, then splits the result into grouped
 binary packages plus a `cosmic-desktop` metapackage — the same model Debian
 uses for KDE/GNOME.
 
-> **Status:** builds end-to-end on Debian 13 and produces all 11 packages
+> **Status:** builds end-to-end on Debian 13 and produces all 13 packages
 > (verified: correct metapackage deps, auto-resolved shlibs, functional greeter,
-> no `/usr/local` leaks, real wallpapers). Not yet tested as a live session on
-> real hardware. See the [Verification checklist](#verification-checklist).
+> no `/usr/local` leaks, real wallpapers). Tested as a live session on real
+> trixie hardware. See the [Verification checklist](#verification-checklist).
 
 ## Packages produced
 
@@ -28,6 +28,8 @@ uses for KDE/GNOME.
 | `cosmic-store` | amd64 | App store |
 | `cosmic-player` | amd64 | Media player |
 | `cosmic-screenshot` | amd64 | Screenshot tool |
+| `cosmic-monitor` | amd64 | System monitor (upstream since epoch-1.1.0) |
+| `cosmic-sound-theme` | all | Sound theme (upstream since epoch-1.4.0) |
 
 ## Prerequisites
 
@@ -132,7 +134,8 @@ sudo ./scripts/enable-cosmic-greeter.sh disable   # revert to previous DM
 ## How it works
 
 1. `debian:trixie-slim` container + full COSMIC build deps + `mold`/`lld`.
-2. Rust via rustup, pinned to a version that satisfies libcosmic (>= 1.93).
+2. Rust via rustup, pinned to a version that satisfies the whole workspace
+   (>= 1.95 since epoch-1.1.0; cosmic-monitor sets the floor).
 3. `git clone --recurse-submodules` of `cosmic-epoch` at `epoch-${VERSION}`.
 4. `just build` compiles the whole workspace once (shared `target/`).
 5. `scripts/stage-split.sh` runs each component's **own** `install` recipe with
@@ -145,9 +148,11 @@ sudo ./scripts/enable-cosmic-greeter.sh disable   # revert to previous DM
 
 First real build is most likely to need attention here:
 
-- **Rust version floor.** Default pin is `1.93.0`. If any component needs newer,
-  the build fails fast (before heavy compiling) with an explicit
-  "rustc X is not supported" message — bump `RUST_VERSION` and rerun.
+- **Rust version floor.** Current pin is `1.95.0` (set in *both*
+  `scripts/build-deb.sh` and the Dockerfile — the script's `--build-arg` wins).
+  If any component needs newer, the build fails fast (before heavy compiling)
+  with an explicit "rustc X is not supported" message — bump `RUST_VERSION` in
+  both places and rerun. The floor moves on most upstream minor releases.
 - **`pop-launcher` install prefix.** Upstream invokes `pop-launcher/install`
   without a `prefix` override, so it may install under `/usr/local`.
   `stage-split.sh` normalizes `/usr/local` → `/usr` to satisfy `dh_usrlocal`;
@@ -164,12 +169,15 @@ First real build is most likely to need attention here:
 
 ## Component coverage
 
-The cosmic-epoch README lists 26 "Components of COSMIC Desktop". This builder
-ships **25 of them** (bundled per the table above). The 26th,
-`cosmic-theme-editor`, is *listed* in that README but is **not buildable from
-cosmic-epoch** — it is not a submodule, not in the `justfile` build/install
-recipes, and its upstream repo is archived (Feb 2024) with its functionality
-merged into `cosmic-settings`. So it is intentionally not packaged.
+The cosmic-epoch README (as of epoch-1.4.0) lists 28 "Components of COSMIC
+Desktop". This builder ships **27 of them** (bundled per the table above),
+including `cosmic-sound-theme` (new in 1.4.0), which is a submodule but not
+wired into the meta `justfile` — `stage-split.sh` builds it directly with
+meson. The 28th, `cosmic-theme-editor`, is *listed* in that README but is
+**not buildable from cosmic-epoch** — it is not a submodule, not in the
+`justfile` build/install recipes, and its upstream repo is archived (Feb 2024)
+with its functionality merged into `cosmic-settings`. So it is intentionally
+not packaged.
 
 ## Known issues
 

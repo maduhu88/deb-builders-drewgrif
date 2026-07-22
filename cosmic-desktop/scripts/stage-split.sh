@@ -40,6 +40,11 @@ install -Dm0644 cosmic-greeter/cosmic-greeter.toml \
 # --- Assets (Architecture: all) -------------------------------------------
 make -C cosmic-wallpapers install DESTDIR="$R/cosmic-wallpapers" prefix="$PFX"
 just rootdir="$R/cosmic-icons"      prefix="$PFX" cosmic-icons/install
+# cosmic-sound-theme (new submodule in epoch-1.4.0) is a meson data-only
+# project that the meta justfile does not build or install — do both here.
+# Installs the freedesktop sound theme to /usr/share/sounds/COSMIC.
+meson setup cosmic-sound-theme/_build cosmic-sound-theme --prefix="$PFX"
+meson install -C cosmic-sound-theme/_build --destdir "$R/cosmic-sound-theme"
 
 # --- Session core: everything else ----------------------------------------
 SES="$R/cosmic-session"

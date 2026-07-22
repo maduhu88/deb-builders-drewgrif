@@ -21,7 +21,8 @@ Depends: ${misc:Depends},
  cosmic-store (= ${source:Version}),
  cosmic-player (= ${source:Version}),
  cosmic-screenshot (= ${source:Version}),
- cosmic-monitor (= ${source:Version})
+ cosmic-monitor (= ${source:Version}),
+ cosmic-sound-theme (= ${source:Version})
 Description: COSMIC desktop environment (metapackage)
  The COSMIC desktop environment from System76, built from the upstream
  cosmic-epoch source release for Debian 13 (trixie).
@@ -45,6 +46,7 @@ Depends: ${shlibs:Depends}, ${misc:Depends},
  libgles2,
  libgbm1
 Recommends: cosmic-wallpapers,
+ cosmic-sound-theme,
  cosmic-greeter,
  libgl1-mesa-dri,
  libegl-mesa0,
@@ -93,6 +95,14 @@ Depends: ${misc:Depends}
 Description: COSMIC desktop environment (wallpapers)
  The default wallpaper collection for the COSMIC desktop. Large; split out so
  it is not re-downloaded on every desktop update.
+
+Package: cosmic-sound-theme
+Architecture: all
+Depends: ${misc:Depends}
+Description: COSMIC desktop environment (sound theme)
+ The COSMIC sound theme, a freedesktop sound theme installed to
+ /usr/share/sounds/COSMIC. Added upstream in epoch-1.4.0, replacing the
+ deprecated Pop sound theme.
 
 Package: cosmic-term
 Architecture: amd64
