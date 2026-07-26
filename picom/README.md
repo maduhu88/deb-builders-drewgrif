@@ -42,14 +42,14 @@ sudo apt install ./picom_*.deb
 
 ## Install via ButterRepo
 
-If you'd rather skip building, picom is available from [ButterRepo](https://codeberg.org/justaguylinux/butterrepo):
+If you'd rather skip building, picom is available from [ButterRepo](https://justaguy.dev/drew/butterrepo):
 
 ```bash
 # Add repository GPG key
-curl -fsSL https://justaguylinux.codeberg.page/butterrepo/key.asc | sudo gpg --dearmor -o /usr/share/keyrings/butterrepo.gpg
+curl -fsSL https://apt.justaguy.dev/key.asc | sudo gpg --dearmor -o /usr/share/keyrings/butterrepo.gpg
 
 # Add repository to sources
-echo "deb [arch=amd64 signed-by=/usr/share/keyrings/butterrepo.gpg] https://justaguylinux.codeberg.page/butterrepo stable main" | sudo tee /etc/apt/sources.list.d/butterrepo.list
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/butterrepo.gpg] https://apt.justaguy.dev stable main" | sudo tee /etc/apt/sources.list.d/butterrepo.list
 
 # Update and install
 sudo apt update && sudo apt install picom
@@ -64,4 +64,4 @@ sudo apt update && sudo apt install picom
 ## Credits
 
 - Upstream: [yshui/picom](https://github.com/yshui/picom) by [yshui](https://github.com/yshui)
-- Packaging: [justaguylinux](https://codeberg.org/justaguylinux)
+- Packaging: [justaguylinux](https://justaguy.dev/drew)

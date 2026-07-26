@@ -1,6 +1,6 @@
 # deb-builders
 
-Scripts and Debian packaging for building `.deb` packages of software that doesn't ship official Debian packages. All packages are available via [ButterRepo](https://codeberg.org/justaguylinux/butterrepo).
+Scripts and Debian packaging for building `.deb` packages of software that doesn't ship official Debian packages. All packages are available via [ButterRepo](https://justaguy.dev/drew/butterrepo).
 
 ## Packages
 
@@ -67,7 +67,7 @@ Each upstream project retains its original license. See individual package `debi
 ## Connect
 
 - [YouTube](https://youtube.com/@justaguylinux) — tutorials and guides
-- [Codeberg](https://codeberg.org/justaguylinux) — source code and projects
+- [Codeberg](https://justaguy.dev/drew) — source code and projects
 - [The Butter Lab](https://lab.justaguylinux.com) — Discourse forum
 - [The Churn](https://justaguylinux.chat) — community chat (Fluxer)
 - [Wiki](https://justaguy.wiki) — documentation and guides

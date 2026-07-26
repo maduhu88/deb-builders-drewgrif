@@ -38,7 +38,7 @@ Install the resulting `.deb`:
 sudo apt install ./rofi_*.deb
 ```
 
-If you use [ButterRepo](https://codeberg.org/justaguylinux/butterrepo), rofi is available directly:
+If you use [ButterRepo](https://justaguy.dev/drew/butterrepo), rofi is available directly:
 
 ```bash
 sudo apt install rofi
@@ -54,4 +54,4 @@ sudo apt install rofi
 ## Credits
 
 - Upstream: [davatorium/rofi](https://github.com/davatorium/rofi) by [Dave Davenport](https://github.com/DaveDavenport)
-- Packaging: [justaguylinux](https://codeberg.org/justaguylinux)
+- Packaging: [justaguylinux](https://justaguy.dev/drew)
