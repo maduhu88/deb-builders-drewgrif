@@ -74,4 +74,4 @@ echo "  sudo apt install $_root_dir/cosmic-desktop_${COSMIC_VERSION}-${BUILD_VER
 echo "                   $_root_dir/cosmic-*_${COSMIC_VERSION}-${BUILD_VERSION}_*.deb"
 echo ""
 echo "To add to your butterrepo:"
-echo "  cp $_root_dir/cosmic-*.deb ~/Codeberg/butterrepo/pool/main/"
+echo "  cp $_root_dir/cosmic-*.deb ~/ButterForge/butterrepo/pool/main/"
