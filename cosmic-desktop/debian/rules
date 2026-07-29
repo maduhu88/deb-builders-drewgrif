@@ -21,6 +21,12 @@ override_dh_auto_install:
 	        echo "WARNING: no staged tree for $$p at $(STAGE)/$$p"; \
 	    fi; \
 	done
+	# pkexec-elevated GUI apps (Timeshift, GParted, ...) fall back to X11 and
+	# need root granted access to Xwayland; see debian/cosmic-xhost-root.
+	install -Dm0755 debian/cosmic-xhost-root \
+	    debian/cosmic-session/usr/libexec/cosmic-xhost-root
+	install -Dm0644 debian/cosmic-xhost-root.desktop \
+	    debian/cosmic-session/etc/xdg/autostart/cosmic-xhost-root.desktop
 
 override_dh_shlibdeps:
 	dh_shlibdeps --dpkg-shlibdeps-params=--ignore-missing-info

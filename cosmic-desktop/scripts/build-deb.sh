@@ -7,7 +7,10 @@ _root_dir="$(cd "$_current_dir/.." && pwd)"
 # Configuration
 RUST_VERSION="1.95.0"
 DEBIAN_DIST="${2:-trixie}"
-BUILD_VERSION="1"
+# Debian revision of the packaging (3rd arg, default 1). Pass a higher number
+# for packaging-only rebuilds of an already-published upstream version, e.g.:
+#   ./scripts/build-deb.sh 1.4.0 trixie 2
+BUILD_VERSION="${3:-1}"
 
 if [ -z "${1:-}" ]; then
     echo "Fetching latest cosmic-epoch version from GitHub..."

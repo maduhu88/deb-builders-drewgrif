@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Xwayland root access grant
+Comment=Grants root access to this session's Xwayland so pkexec-elevated GUI tools (Timeshift, GParted, ...) can open the display
+Exec=/usr/libexec/cosmic-xhost-root
+OnlyShowIn=COSMIC;
+NoDisplay=true

@@ -44,7 +44,8 @@ Depends: ${shlibs:Depends}, ${misc:Depends},
  cosmic-icons (= ${source:Version}),
  libegl1,
  libgles2,
- libgbm1
+ libgbm1,
+ xwayland
 Recommends: cosmic-wallpapers,
  cosmic-sound-theme,
  cosmic-greeter,
@@ -57,6 +58,7 @@ Recommends: cosmic-wallpapers,
  polkitd,
  xdg-desktop-portal,
  xdg-desktop-portal-gtk,
+ x11-xserver-utils,
  fonts-noto
 Suggests: nvidia-driver
 Description: COSMIC desktop environment (session core)

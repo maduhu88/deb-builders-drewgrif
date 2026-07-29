@@ -210,6 +210,42 @@ Log out of COSMIC and back in. (Substitute the relevant `*.desktop` name for
 other agents.) Do **not** purge the agent package — that breaks polkit prompts
 in your other desktop/WM sessions.
 
+### pkexec GUI apps (Timeshift, GParted, …) fail with "cannot open display"
+
+**Fixed in 1.5.0-1** — kept here for older installs. Launching a GUI tool that
+elevates through pkexec (e.g. Timeshift's `timeshift-launcher`) shows the
+password prompt and then nothing; run from a terminal it prints
+`cannot open display`, yet `sudo -E timeshift-launcher` works.
+
+Two stacked causes. First, pkexec's `allow_gui` sanitized environment keeps
+only `DISPLAY` and `XAUTHORITY` — `WAYLAND_DISPLAY` / `XDG_RUNTIME_DIR` are
+stripped — so the app runs as root on the **X11** backend against COSMIC's
+Xwayland. (`sudo -E` works because the full environment survives and GTK talks
+Wayland directly.) Second, on a minimal base the session had no Xwayland *at
+all*: cosmic-comp spawns the `Xwayland` binary at runtime, so it never appears
+in `${shlibs:Depends}`, and nothing else pulled it in — the compositor silently
+runs Wayland-only. Even with Xwayland present, its X server refuses root:
+cosmic-comp starts it without an auth cookie, leaving the implicit
+"only the owning UID may connect" rule.
+
+Since 1.5.0-1, `cosmic-session` depends on `xwayland`, recommends
+`x11-xserver-utils` (for `xhost`), and ships
+`/etc/xdg/autostart/cosmic-xhost-root.desktop` (COSMIC sessions only) →
+`/usr/libexec/cosmic-xhost-root`, which grants root access to the session's
+Xwayland at login. The helper probes `/tmp/.X11-unix/X*` for the right display
+because autostart units under COSMIC run without `DISPLAY` in their
+environment (cosmic-session never imports it into the systemd user manager).
+Granting root display access is not a security regression — root already has
+full access to the machine. (1.4.0-2 shipped an earlier, incomplete version of
+this fix: it relied on `$DISPLAY` being set and didn't install xwayland.)
+
+On older packages, the manual equivalent is:
+
+```bash
+sudo apt install xwayland x11-xserver-utils   # then log out and back in
+xhost +si:localuser:root                      # per session; may need DISPLAY=:1 etc.
+```
+
 ### Logging in from lightdm may crash back to the login screen
 
 Selecting the COSMIC session from **lightdm** can fail: the password is
