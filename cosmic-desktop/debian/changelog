@@ -8,8 +8,22 @@ cosmic-desktop (1.5.0-2) unstable; urgency=high
     nothing ever restarted the greeter. Now the unit is left alone on upgrade,
     matching gdm3/sddm behavior (new version takes effect at next boot).
     Fixes: https://justaguy.dev/drew/cosmic-trixie/issues/2
+  * cosmic-session: add upower and power-profiles-daemon to Recommends.
+    The battery applet reads org.freedesktop.UPower and the settings power
+    page wants power-profiles-daemon; neither was pulled in, so minimal
+    (butterknife) installs showed 0% battery and a power-page error on
+    laptops. Recommends (not Depends): battery-less desktops don't need
+    them, and Recommends installs by default on Debian.
+  * cosmic-session: add missing v2 theme default keys (list_button,
+    frosted_maximized_apps) to the system schema for CosmicTheme.Dark and
+    .Light. Upstream cosmic-settings' static default_schema lacks them (on
+    master too), so every component logged "error loading system dark theme
+    error=GetKey(...)" constantly and fell back to identical compiled-in
+    defaults — harmless but noisy. Values generated from the compiled-in
+    defaults of the exact libcosmic revisions the 1.5.0 workspace locks.
+    Closes: https://justaguy.dev/drew/cosmic-trixie/issues/3
 
- -- justaguylinux <jag@justaguylinux.com>  Thu, 30 Jul 2026 13:13:21 -0400
+ -- justaguylinux <jag@justaguylinux.com>  Thu, 30 Jul 2026 15:15:41 -0400
 
 cosmic-desktop (1.5.0-1) unstable; urgency=medium
 

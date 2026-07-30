@@ -83,6 +83,21 @@ RUN grep -q '{{ make }} -C xdg-desktop-portal-cosmic all' justfile \
 # Compile the whole workspace (release). This is the long, disk-heavy layer.
 RUN just build
 
+# Upstream cosmic-settings ships its default theme schema as static files
+# (resources/default_schema/), and at epoch-1.5.0 the v2 set is missing two
+# keys the binaries read: list_button (exists only in v1) and
+# frosted_maximized_apps (nowhere) — every component logs
+# "error loading system dark theme error=GetKey(...)" and falls back to its
+# compiled-in default. Overlay the missing keys, with values dumped from the
+# compiled-in defaults of the exact libcosmic revs the workspace locks
+# (d922ac3 and 0ca1b78 — both serialize/parse the same hex Component format).
+# The test -e asserts upstream STILL lacks the keys, so this dies loudly, not
+# silently, when upstream fixes their schema and the overlay should be dropped.
+COPY overlays/default_schema/ /build/schema-overlay/
+RUN test ! -e cosmic-settings/resources/default_schema/com.system76.CosmicTheme.Dark/v2/list_button \
+ && test ! -e cosmic-settings/resources/default_schema/com.system76.CosmicTheme.Dark/v2/frosted_maximized_apps \
+ && cp -rv /build/schema-overlay/. cosmic-settings/resources/default_schema/
+
 # Split-install: route each component into its package's own staging dir under
 # /tmp/stage, reusing upstream's per-component install recipes.
 COPY scripts/stage-split.sh /build/stage-split.sh
