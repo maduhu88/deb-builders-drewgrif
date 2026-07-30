@@ -44,7 +44,13 @@ override_dh_installsystemd:
 	# its debconf postinst sets up (so --no-start here), and the daemon is
 	# enabled + started normally. Every other package only registers its units
 	# (no auto-enable/start) so installing the desktop never starts stray units.
-	dh_installsystemd -pcosmic-greeter --no-start cosmic-greeter.service
+	# --no-stop-on-upgrade is load-bearing: without it, --no-start makes dh
+	# emit a preinst that stops cosmic-greeter.service on every upgrade — and
+	# the running COSMIC session is a child of that unit (it execs greetd), so
+	# an in-session upgrade kills the desktop and nothing restarts the greeter.
+	# Like gdm3/sddm, never touch the running DM; new version applies at next
+	# boot/logout.
+	dh_installsystemd -pcosmic-greeter --no-start --no-stop-on-upgrade cosmic-greeter.service
 	dh_installsystemd -pcosmic-greeter cosmic-greeter-daemon.service
 	dh_installsystemd --remaining-packages --no-enable --no-start
 

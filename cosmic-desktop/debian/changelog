@@ -1,3 +1,16 @@
+cosmic-desktop (1.5.0-2) unstable; urgency=high
+
+  * cosmic-greeter: stop killing the running COSMIC session on upgrade.
+    dh_installsystemd's --no-start (without --no-stop-on-upgrade) generated a
+    preinst that ran "deb-systemd-invoke stop cosmic-greeter.service" on every
+    upgrade; the live session (greetd -> cosmic-session -> cosmic-comp) is a
+    child of that unit, so an in-session apt upgrade blanked the desktop and
+    nothing ever restarted the greeter. Now the unit is left alone on upgrade,
+    matching gdm3/sddm behavior (new version takes effect at next boot).
+    Fixes: https://justaguy.dev/drew/cosmic-trixie/issues/2
+
+ -- justaguylinux <jag@justaguylinux.com>  Thu, 30 Jul 2026 13:13:21 -0400
+
 cosmic-desktop (1.5.0-1) unstable; urgency=medium
 
   * Built from upstream source release epoch-1.5.0
