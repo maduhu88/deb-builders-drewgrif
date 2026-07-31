@@ -37,6 +37,9 @@ Depends: ${shlibs:Depends}, ${misc:Depends},
  xdg-utils (>= 1.0.2)
 Recommends: libva2, apparmor
 Suggests: libgl1-mesa-glx
+Provides: www-browser
+Conflicts: helium-bin
+Replaces: helium-bin
 Description: Privacy-focused Chromium-based web browser
  Helium is a privacy-focused web browser based on Chromium.
  It removes Google services and adds privacy enhancements while
