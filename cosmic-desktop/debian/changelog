@@ -1,3 +1,12 @@
+cosmic-desktop (1.5.0-3) UNRELEASED; urgency=medium
+
+  * cosmic-session: add playerctl to Recommends. The default system_actions
+    map play/pause/next/prev media keys to playerctl commands, which
+    silently do nothing when it is absent (volume/mute/brightness use
+    busctl and wpctl, which are already covered by systemd/wireplumber).
+
+ -- justaguylinux <jag@justaguylinux.com>  Thu, 30 Jul 2026 15:15:41 -0400
+
 cosmic-desktop (1.5.0-2) unstable; urgency=high
 
   * cosmic-greeter: stop killing the running COSMIC session on upgrade.
