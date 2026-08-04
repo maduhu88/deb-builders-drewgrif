@@ -4,6 +4,17 @@ cosmic-desktop (1.5.0-3) UNRELEASED; urgency=medium
     map play/pause/next/prev media keys to playerctl commands, which
     silently do nothing when it is absent (volume/mute/brightness use
     busctl and wpctl, which are already covered by systemd/wireplumber).
+  * cosmic-notifications: backport upstream commit 7837e494 (PR #168,
+    fixes upstream #167) — delay popup creation until the parent size is
+    available. Two notifications processed within ~1ms raced popup
+    creation; the loser submitted a 0x0 xdg_positioner anchor rect,
+    cosmic-comp fatally rejected it, and the flood of resubmissions killed
+    the shared cosmic-panel client, coredumping every hosted applet at
+    once. Reported by a cosmic-trixie user (KDE Connect notification
+    relay). The fix is merged upstream but present in no tagged release:
+    epoch-1.5.0 pins cosmic-notifications at 7c723b77, its direct parent.
+    Drop the patch (overlays/patches/) at the next epoch that includes it;
+    the Dockerfile apply step fails loudly when that happens.
 
  -- justaguylinux <jag@justaguylinux.com>  Thu, 30 Jul 2026 15:15:41 -0400
 

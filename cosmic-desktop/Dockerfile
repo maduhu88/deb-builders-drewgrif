@@ -80,6 +80,17 @@ WORKDIR /build/cosmic-epoch
 RUN grep -q '{{ make }} -C xdg-desktop-portal-cosmic all' justfile \
  && sed -i 's|{{ make }} -C xdg-desktop-portal-cosmic all|{{ just }} xdg-desktop-portal-cosmic/build|' justfile
 
+# Backport cosmic-notifications upstream commit 7837e494 (PR #168, fixes #167):
+# two notifications arriving within ~1ms race popup creation, the second gets a
+# 0x0 xdg_positioner anchor rect, cosmic-comp fatally rejects it, and the shared
+# cosmic-panel client dies taking every applet with it. Merged upstream
+# 2026-07-30, one commit AFTER the epoch-1.5.0 submodule pin (7c723b77), so no
+# tagged release carries it yet. git apply fails loudly if the patch no longer
+# applies (i.e. the next epoch tag includes the fix) — drop the patch then.
+COPY overlays/patches/cosmic-notifications-delay-popup-until-parent-size.patch /build/patches/
+RUN git -C cosmic-notifications apply --verbose \
+    /build/patches/cosmic-notifications-delay-popup-until-parent-size.patch
+
 # Compile the whole workspace (release). This is the long, disk-heavy layer.
 RUN just build
 
@@ -187,7 +198,7 @@ RUN sed -i '/^DEFAULT_DISPLAY_MANAGER_FILE=/a COSMIC_MAKE_DEFAULT=true; if db_me
  && sh -n /build/debian/cosmic-greeter.config
 
 # Generate changelog.
-RUN printf 'cosmic-desktop (%s-%s) unstable; urgency=medium\n\n  * Built from upstream source release epoch-%s\n\n -- justaguylinux <jag@justaguylinux.com>  %s\n' \
+RUN printf 'cosmic-desktop (%s-%s) unstable; urgency=medium\n\n  * Built from upstream source release epoch-%s\n  * Backport cosmic-notifications 7837e494: delay popup creation until the\n    parent size is available. Fixes near-simultaneous notifications sending a\n    0x0 xdg_positioner anchor rect and crashing cosmic-panel and all applets.\n\n -- justaguylinux <jag@justaguylinux.com>  %s\n' \
     "${COSMIC_VERSION}" "${BUILD_VERSION}" "${COSMIC_VERSION}" "$(date -R)" \
     > /build/debian/changelog
 

@@ -61,7 +61,7 @@ docker cp "$CONTAINER_ID:/out/." "$_root_dir/"
 docker rm "$CONTAINER_ID" >/dev/null
 
 # Update local changelog to match what was built
-printf 'cosmic-desktop (%s-%s) unstable; urgency=medium\n\n  * Built from upstream source release epoch-%s\n\n -- justaguylinux <jag@justaguylinux.com>  %s\n' \
+printf 'cosmic-desktop (%s-%s) unstable; urgency=medium\n\n  * Built from upstream source release epoch-%s\n  * Backport cosmic-notifications 7837e494: delay popup creation until the\n    parent size is available. Fixes near-simultaneous notifications sending a\n    0x0 xdg_positioner anchor rect and crashing cosmic-panel and all applets.\n\n -- justaguylinux <jag@justaguylinux.com>  %s\n' \
     "${COSMIC_VERSION}" "${BUILD_VERSION}" "${COSMIC_VERSION}" "$(date -R)" \
     > "$_root_dir/debian/changelog"
 
